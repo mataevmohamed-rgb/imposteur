@@ -187,5 +187,6 @@ http.createServer(async (req, res) => {
 
 // Sur Render (offre gratuite), le site s'endort après 15 min sans visite, ce qui effacerait les parties.
 // Le serveur se rend visite lui-même toutes les 10 minutes pour rester allumé en permanence.
+// Mettre DISABLE_KEEPALIVE=1 sur un site secondaire pour le laisser s'endormir (économise les 750 h gratuites).
 const SELF = process.env.RENDER_EXTERNAL_URL || process.env.KEEPALIVE_URL;
-if (SELF) setInterval(() => fetch(SELF + '/health').catch(() => {}), 10 * 60e3);
+if (SELF && !process.env.DISABLE_KEEPALIVE) setInterval(() => fetch(SELF + '/health').catch(() => {}), 10 * 60e3);
