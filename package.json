@@ -1,0 +1,13 @@
+{
+  "name": "imposteur-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jeu de l'imposteur en ligne pour 5 joueurs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

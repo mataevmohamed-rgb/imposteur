@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qui est l'imposteur ?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: client de jeu MOBA, épique et sombre, or et hextech
+   IDEA: un salon de sélection de champions : cadres dorés biseautés, runes qui brillent
+   PICTURE: la carte de rôle comme un emblème hextech qu'on retourne
+   COLOUR and TYPE: nuit bleue #010a13, or #c8aa6e, cyan hextech #0ac8b9, rouge sang; Cinzel + Source Sans 3
+   LAYOUT: une colonne centrée, panneaux cadrés d'or, boutons biseautés */
+:root{color-scheme:dark;--bg:#010a13;--panel:#091428;--panel2:#0a1e32;--ink:#f0e6d2;--mute:#a09b8c;--gold:#c8aa6e;--gold2:#785a28;--goldl:#f0e6d2;--hex:#0ac8b9;--hexd:#005a82;--red:#e0414c;--redd:#5a0a12}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;
+  background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(10,200,185,.16),transparent 70%),radial-gradient(ellipse 60% 40% at 50% 100%,rgba(200,170,110,.10),transparent 70%),linear-gradient(#010a13,#06121f 50%,#010a13) fixed;background-color:var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='48' viewBox='0 0 56 48'%3E%3Cpath d='M14 0h28l14 24-14 24H14L0 24z' fill='none' stroke='%23c8aa6e'/%3E%3C/svg%3E")}
+main{position:relative;max-width:580px;margin:0 auto;padding:clamp(20px,5vw,44px) 16px 48px}
+h1,h2,.cz{font-family:Cinzel,Georgia,serif;font-weight:800;color:var(--goldl)}
+h1{font-size:clamp(32px,8vw,46px);line-height:1.05;margin:0 0 10px;text-align:center;text-wrap:balance;background:linear-gradient(#f0e6d2,#c8aa6e 70%,#785a28);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:21px;margin:0 0 14px;line-height:1.2;color:var(--gold)}
+.sub{color:var(--mute);margin:0 0 26px;text-align:center}
+.hide{display:none!important}
+.crest{display:block;width:120px;margin:0 auto 14px;filter:drop-shadow(0 0 18px rgba(10,200,185,.45))}
+.box{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--gold2);padding:22px;box-shadow:inset 0 0 0 1px rgba(1,10,19,.9),inset 0 0 0 2px rgba(200,170,110,.18),0 20px 40px -20px #000}
+.box::before,.box::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--gold);pointer-events:none}
+.box::before{top:-3px;left:-3px;border-right:0;border-bottom:0}
+.box::after{bottom:-3px;right:-3px;border-left:0;border-top:0}
+.box+.box{margin-top:16px}
+label{display:block;font-weight:600;font-size:14px;color:var(--gold);margin:0 0 6px}
+input{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:1px solid var(--gold2);background:#010a13;color:var(--ink);min-height:52px;border-radius:0}
+input::placeholder{color:#5b5a56}
+input.code{letter-spacing:.25em;font-family:Cinzel,serif;font-weight:800;text-transform:uppercase}
+input:focus{outline:none;border-color:var(--hex);box-shadow:0 0 0 1px var(--hex),0 0 14px rgba(10,200,185,.35)}
+button:focus-visible,.card:focus-visible{outline:2px solid var(--hex);outline-offset:3px}
+button{font:600 17px/1.2 Cinzel,Georgia,serif;min-height:52px;padding:10px 20px;cursor:pointer;color:var(--goldl);border:2px solid var(--gold);background:linear-gradient(#1e2328,#0a1428);box-shadow:inset 0 0 0 2px #010a13,inset 0 0 0 3px rgba(200,170,110,.3);transition:filter .15s,transform .1s}
+button:hover:not(:disabled){filter:brightness(1.25)}
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.main{background:linear-gradient(#0ac8b9,#005a82);border-color:#0ac8b9;color:#f0fffd;text-shadow:0 1px 2px #003}
+button.ghost{border-color:var(--gold2);background:transparent;color:var(--gold)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);margin:16px 0;font-size:14px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.err{color:#ff8a93;font-weight:600;min-height:1.5em;margin:10px 0 0}
+.bigcode{font:800 clamp(44px,14vw,66px)/1 Cinzel,serif;letter-spacing:.2em;margin:4px 0 14px;color:var(--hex);text-shadow:0 0 22px rgba(10,200,185,.55)}
+.players{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.players li{display:flex;align-items:center;gap:12px;padding:8px 12px;background:linear-gradient(90deg,rgba(200,170,110,.08),transparent);border:1px solid rgba(120,90,40,.55);min-height:56px}
+.players li.empty{color:#5b5a56;border-style:dashed;background:transparent;font-style:italic}
+.av{width:38px;height:38px;flex:none}
+.pn{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{font-size:14px;color:var(--mute);white-space:nowrap}
+.tag.h{color:var(--gold);font-family:Cinzel,serif;font-weight:600}
+.off .pn{opacity:.45}
+.players button{min-height:40px;padding:6px 16px;font-size:14px}
+.players li.mine{border-color:var(--hex);box-shadow:inset 3px 0 0 var(--hex)}
+.card{perspective:1400px;height:clamp(300px,56vh,400px);cursor:pointer;user-select:none;-webkit-user-select:none;margin-bottom:16px}
+.inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
+.card.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px;text-align:center;border:2px solid var(--gold);box-shadow:inset 0 0 0 6px #010a13,inset 0 0 0 7px var(--gold2),0 24px 50px -20px #000}
+.back{background:radial-gradient(circle at 50% 42%,rgba(10,200,185,.25),transparent 55%),linear-gradient(#0a1e32,#010a13)}
+.face svg{flex:none;height:clamp(64px,34%,150px);width:auto;aspect-ratio:1}
+.back svg{filter:drop-shadow(0 0 16px rgba(10,200,185,.6))}
+.back p{margin:0;font:600 19px Cinzel,serif;color:var(--goldl)}
+.back small{color:var(--mute);font-size:14px}
+.front{transform:rotateY(180deg)}
+.front.imp{background:radial-gradient(circle at 50% 38%,rgba(224,65,76,.5),transparent 60%),linear-gradient(#3a0610,#0b0105);border-color:var(--red)}
+.front.imp svg{filter:drop-shadow(0 0 18px rgba(224,65,76,.8))}
+.front.inn{background:radial-gradient(circle at 50% 38%,rgba(10,200,185,.38),transparent 60%),linear-gradient(#06304a,#010a13);border-color:var(--hex)}
+.front.inn svg{filter:drop-shadow(0 0 18px rgba(10,200,185,.7))}
+.role{font:800 clamp(32px,9vw,46px)/1 Cinzel,serif;margin:0;color:#fff}
+.front.imp .role{color:#ffd3d6;text-shadow:0 0 20px rgba(224,65,76,.9)}
+.front.inn .role{color:#d8fffb;text-shadow:0 0 20px rgba(10,200,185,.9)}
+.front p{margin:0;color:#e6dccb;max-width:30ch}
+.result{text-align:center}
+.result .big{font:800 clamp(30px,8vw,42px)/1.1 Cinzel,serif;margin:8px 0;color:var(--red);text-shadow:0 0 18px rgba(224,65,76,.6)}
+.verdict{font:800 24px/1.2 Cinzel,serif;margin:6px 0 0}
+.win{color:var(--hex);text-shadow:0 0 16px rgba(10,200,185,.6)}.lose{color:var(--red)}
+.status{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mute);font-size:15px;margin-bottom:16px}
+.status button{min-height:40px;padding:6px 16px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#010a13;border:1px solid var(--gold);color:var(--goldl);padding:10px 18px;font-weight:600;transition:opacity .3s;pointer-events:none}
+.fine{font-size:13px;color:#5b5a56;text-align:center;margin:22px 0 0}
+@media(prefers-reduced-motion:reduce){.inner{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0e6d2"/><stop offset=".5" stop-color="#c8aa6e"/><stop offset="1" stop-color="#785a28"/></linearGradient>
+    <linearGradient id="g-hex" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdfafa"/><stop offset="1" stop-color="#0ac8b9"/></linearGradient>
+    <symbol id="crest" viewBox="0 0 120 120">
+      <path d="M60 4 112 60 60 116 8 60z" fill="#010a13" stroke="url(#g-gold)" stroke-width="4"/>
+      <path d="M60 18 98 60 60 102 22 60z" fill="none" stroke="#785a28" stroke-width="2"/>
+      <circle cx="60" cy="60" r="22" fill="#05253a" stroke="url(#g-gold)" stroke-width="3"/>
+      <circle cx="60" cy="60" r="13" fill="url(#g-hex)"/>
+      <path d="M60 30v12M60 78v12M30 60h12M78 60h12" stroke="#c8aa6e" stroke-width="3"/>
+    </symbol>
+    <symbol id="blade" viewBox="0 0 120 120">
+      <path d="M60 4 112 60 60 116 8 60z" fill="#1a0207" stroke="url(#g-gold)" stroke-width="4"/>
+      <path d="M38 26l46 56-6 6-48-54z" fill="#e6e1d6"/><path d="M82 26l-46 56 6 6 48-54z" fill="#bdb6a8"/>
+      <path d="M30 86l10-10 6 6-10 10zM90 86l-10-10-6 6 10 10z" fill="#c8aa6e"/>
+      <circle cx="60" cy="56" r="7" fill="#e0414c"/>
+    </symbol>
+    <symbol id="shield" viewBox="0 0 120 120">
+      <path d="M60 4 112 60 60 116 8 60z" fill="#021a26" stroke="url(#g-gold)" stroke-width="4"/>
+      <path d="M60 26l26 10v20c0 18-11 30-26 38-15-8-26-20-26-38V36z" fill="#0a3a52" stroke="url(#g-gold)" stroke-width="3"/>
+      <path d="M60 38v44M44 54h32" stroke="url(#g-hex)" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+<main>
+  <!-- Accueil -->
+  <section id="home">
+    <svg class="crest" viewBox="0 0 120 120" aria-hidden="true"><use href="#crest"/></svg>
+    <h1>Qui est l'imposteur ?</h1>
+    <p class="sub">5 invocateurs, chacun sur son PC. Le serveur désigne un imposteur au hasard et chacun ne voit que son propre rôle.</p>
+    <div class="box">
+      <label for="name">Nom d'invocateur</label>
+      <input id="name" maxlength="16" autocomplete="off" placeholder="ex. Momo">
+      <button id="create" class="main" style="width:100%;margin-top:16px">Créer une partie</button>
+      <p class="or">ou rejoindre avec un code</p>
+      <div class="row">
+        <input id="joincode" class="code" maxlength="4" autocomplete="off" placeholder="CODE">
+        <button id="join">Rejoindre</button>
+      </div>
+      <p class="err" id="err"></p>
+    </div>
+    <p class="fine">Jeu de fans, non affilié à Riot Games.</p>
+  </section>
+
+  <!-- Salon d'attente -->
+  <section id="lobby" class="hide">
+    <div class="status"><span class="cz">Salon d'attente</span><button class="ghost leave">Quitter</button></div>
+    <div class="box" style="text-align:center">
+      <label>Code de la partie</label>
+      <div class="bigcode" id="code"></div>
+      <button id="copy" class="ghost" style="width:100%">Copier le lien d'invitation</button>
+    </div>
+    <div class="box">
+      <h2 id="count"></h2>
+      <ul class="players" id="lplayers"></ul>
+      <button id="start" class="main" style="width:100%;margin-top:16px"></button>
+      <p class="err" id="lerr" style="color:var(--mute);font-weight:400"></p>
+    </div>
+  </section>
+
+  <!-- Manche en cours -->
+  <section id="game" class="hide">
+    <div class="status"><span id="ginfo"></span><button class="ghost leave">Quitter</button></div>
+    <div class="card" id="card" role="button" tabindex="0" aria-label="Retourner ma carte">
+      <div class="inner">
+        <div class="face back">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#crest"/></svg>
+          <p>Clique pour voir ton rôle</p>
+          <small>Clique encore pour le cacher</small>
+        </div>
+        <div class="face front" id="front">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><use id="fronticon" href="#shield"/></svg>
+          <p class="role" id="role"></p>
+          <p id="desc"></p>
+        </div>
+      </div>
+    </div>
+    <div class="box">
+      <h2>Votez contre le suspect</h2>
+      <ul class="players" id="gplayers"></ul>
+      <button id="reveal" class="ghost hide" style="width:100%;margin-top:16px">Révéler sans attendre les votes</button>
+    </div>
+  </section>
+
+  <!-- Résultat -->
+  <section id="end" class="hide">
+    <div class="status"><span id="einfo"></span><button class="ghost leave">Quitter</button></div>
+    <div class="box result">
+      <svg class="crest" viewBox="0 0 120 120" aria-hidden="true" style="width:90px;filter:drop-shadow(0 0 18px rgba(224,65,76,.7))"><use href="#blade"/></svg>
+      <p class="sub" style="margin:0">L'imposteur était</p>
+      <p class="big" id="impname"></p>
+      <p class="verdict" id="verdict"></p>
+    </div>
+    <div class="box">
+      <h2>Les votes</h2>
+      <ul class="players" id="eplayers"></ul>
+      <button id="again" class="main" style="width:100%;margin-top:16px">Nouvelle manche</button>
+      <p class="tag" id="waithost" style="text-align:center;margin:12px 0 0">L'hôte va lancer la prochaine manche.</p>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" style="opacity:0"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=['#0ac8b9','#c8aa6e','#e0414c','#7b5cff','#3fb950'];
+const av=(i,name)=>`<svg class="av" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1 39 20 20 39 1 20z" fill="#010a13" stroke="${COLORS[i%COLORS.length]}" stroke-width="2"/><path d="M20 6 34 20 20 34 6 20z" fill="${COLORS[i%COLORS.length]}" opacity=".18"/><text x="20" y="26" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" font-size="16" fill="#f0e6d2">${esc((name||'?').charAt(0).toUpperCase())}</text></svg>`;
+const sess={get(){try{return JSON.parse(sessionStorage.getItem('imp')||'null')}catch(e){return null}},set(v){try{v?sessionStorage.setItem('imp',JSON.stringify(v)):sessionStorage.removeItem('imp')}catch(e){}}};
+let me=sess.get(),es=null,st=null,lastRound=-1;
+
+try{$('name').value=localStorage.getItem('imp-name')||''}catch(e){}
+const qc=new URLSearchParams(location.search).get('c');
+if(qc)$('joincode').value=qc.toUpperCase().slice(0,4);
+
+function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,1800)}
+function show(id){for(const s of ['home','lobby','game','end'])$(s).classList.toggle('hide',s!==id)}
+
+async function api(action,body){
+  const r=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({error:'Erreur réseau.'}));
+  if(!r.ok)throw new Error(j.error||'Erreur.');
+  return j;
+}
+const act=(a,extra={})=>api(a,{code:me.code,token:me.token,...extra});
+
+function connect(){
+  if(es)es.close();
+  es=new EventSource(`/api/events?code=${encodeURIComponent(me.code)}&token=${encodeURIComponent(me.token)}`);
+  es.onmessage=e=>{st=JSON.parse(e.data);render()};
+  es.onerror=()=>{if(es.readyState===2){reset();$('err').textContent='Partie introuvable ou terminée.'}};
+}
+function reset(){if(es)es.close();es=null;me=null;st=null;sess.set(null);show('home')}
+
+function nameOk(){
+  const n=$('name').value.trim();
+  if(!n){$('err').textContent='Entre ton nom d’invocateur.';$('name').focus();return null}
+  try{localStorage.setItem('imp-name',n)}catch(e){}
+  return n;
+}
+$('create').onclick=async()=>{
+  const name=nameOk();if(!name)return;
+  try{me=await api('create',{name});sess.set(me);connect()}catch(e){$('err').textContent=e.message}
+};
+$('join').onclick=async()=>{
+  const name=nameOk();if(!name)return;
+  const code=$('joincode').value.trim().toUpperCase();
+  if(code.length!==4){$('err').textContent='Le code fait 4 lettres.';return}
+  try{me=await api('join',{name,code});sess.set(me);connect()}catch(e){$('err').textContent=e.message}
+};
+$('joincode').addEventListener('keydown',e=>{if(e.key==='Enter')$('join').click()});
+$('name').addEventListener('input',()=>$('err').textContent='');
+
+$('copy').onclick=async()=>{
+  const link=location.origin+'/?c='+st.code;
+  try{await navigator.clipboard.writeText(link);toast('Lien copié')}catch(e){toast(link)}
+};
+$('start').onclick=()=>act('start').catch(e=>$('lerr').textContent=e.message);
+$('again').onclick=()=>act('start').catch(e=>toast(e.message));
+$('reveal').onclick=()=>act('reveal').catch(e=>toast(e.message));
+for(const b of document.querySelectorAll('.leave'))b.onclick=()=>{act('leave').catch(()=>{});reset()};
+const flip=()=>$('card').classList.toggle('on');
+$('card').onclick=flip;
+$('card').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
+$('gplayers').onclick=e=>{const b=e.target.closest('button[data-v]');if(b)act('vote',{target:b.dataset.v}).catch(err=>toast(err.message))};
+
+function render(){
+  const P=st.players,isHost=st.host===st.me;
+  const nm=id=>{const p=P.find(x=>x.id===id);return p?p.name:'?'};
+  if(st.phase==='lobby'){
+    show('lobby');
+    $('code').textContent=st.code;
+    $('count').textContent=`Invocateurs ${P.length}/${st.max}`;
+    let h=P.map((p,i)=>`<li class="${p.online?'':'off'} ${p.id===st.me?'mine':''}">${av(i,p.name)}<span class="pn">${esc(p.name)}</span><span class="tag ${p.id===st.host?'h':''}">${p.id===st.host?'Hôte':''}${p.online?'':' · hors ligne'}</span></li>`).join('');
+    for(let i=P.length;i<st.max;i++)h+=`<li class="empty">En attente d'un invocateur…</li>`;
+    $('lplayers').innerHTML=h;
+    $('start').classList.toggle('hide',!isHost);
+    $('start').disabled=P.length!==st.max;
+    $('start').textContent=P.length===st.max?'Lancer la partie':`Il manque ${st.max-P.length} joueur${st.max-P.length>1?'s':''}`;
+    $('lerr').textContent=isHost?'':'L’hôte lance la partie quand vous êtes 5.';
+  }else if(st.phase==='roles'){
+    show('game');
+    if(st.round!==lastRound){$('card').classList.remove('on');lastRound=st.round}
+    const imp=st.role==='imposteur';
+    $('front').className='face front '+(imp?'imp':'inn');
+    $('fronticon').setAttribute('href',imp?'#blade':'#shield');
+    $('role').textContent=imp?'Imposteur':'Innocent';
+    $('desc').textContent=imp?'Fais-toi passer pour un innocent. Ne te fais pas démasquer.':'Trouve l’imposteur et vote contre lui.';
+    const nv=P.filter(p=>p.voted).length;
+    $('ginfo').textContent=`Partie ${st.code} · manche ${st.round} · ${nv}/${P.length} votes`;
+    $('gplayers').innerHTML=P.map((p,i)=>{
+      const mine=p.id===st.me,picked=st.myVote===p.id;
+      const btn=mine?'<span class="tag">toi</span>':`<button class="${picked?'main':''}" data-v="${esc(p.id)}">${picked?'Ton vote':'Voter'}</button>`;
+      return `<li class="${p.online?'':'off'} ${mine?'mine':''}">${av(i,p.name)}<span class="pn">${esc(p.name)}</span><span class="tag">${p.voted?'a voté':''}</span>${btn}</li>`;
+    }).join('');
+    $('reveal').classList.toggle('hide',!isHost);
+  }else{
+    show('end');
+    $('card').classList.remove('on');
+    $('einfo').textContent=`Partie ${st.code} · manche ${st.round}`;
+    $('impname').textContent=nm(st.impostor);
+    const tally={};for(const t of Object.values(st.votes))tally[t]=(tally[t]||0)+1;
+    const max=Math.max(0,...Object.values(tally)),top=Object.keys(tally).filter(k=>tally[k]===max);
+    const caught=max>0&&top.length===1&&top[0]===st.impostor;
+    const meImp=st.impostor===st.me;
+    $('verdict').className='verdict '+((caught!==meImp)?'win':'lose');
+    $('verdict').textContent=(caught!==meImp?'Victoire · ':'Défaite · ')+(max===0?'personne n’a voté':caught?'imposteur démasqué':top.length>1?'égalité, l’imposteur s’en sort':'l’imposteur s’en sort');
+    $('eplayers').innerHTML=P.map((p,i)=>`<li class="${p.id===st.me?'mine':''}">${av(i,p.name)}<span class="pn">${esc(p.name)}${p.id===st.impostor?' · imposteur':''}</span><span class="tag">${tally[p.id]||0} vote${(tally[p.id]||0)>1?'s':''}${st.votes[p.id]?' · a voté '+esc(nm(st.votes[p.id])):''}</span></li>`).join('');
+    $('again').classList.toggle('hide',!isHost);
+    $('again').disabled=P.length!==st.max;
+    $('waithost').classList.toggle('hide',isHost);
+  }
+}
+
+if(me)connect();else show('home');
+}
+</script>
+</body>
+</html>
