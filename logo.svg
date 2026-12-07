@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512">
+  <!-- Logo « Qui est l'imposteur ? » : une silhouette encapuchonnée dans un emblème doré,
+       un œil innocent (cyan) et un œil imposteur (rouge). -->
+  <defs>
+    <linearGradient id="lg-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0e6d2"/><stop offset=".5" stop-color="#c8aa6e"/><stop offset="1" stop-color="#785a28"/></linearGradient>
+    <linearGradient id="lg-hood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16314a"/><stop offset="1" stop-color="#050f1c"/></linearGradient>
+    <radialGradient id="lg-bg" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#0c2a3c"/><stop offset="1" stop-color="#010a13"/></radialGradient>
+    <filter id="lg-glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <!-- emblème -->
+  <path d="M60 3 113 60 60 117 7 60z" fill="url(#lg-bg)" stroke="url(#lg-gold)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M60 15 101 60 60 105 19 60z" fill="none" stroke="#785a28" stroke-width="1.5"/>
+  <!-- capuche -->
+  <path d="M60 22C41 22 31 41 31 60v31c10-4 19-2 29 6 10-8 19-10 29-6V60c0-19-10-38-29-38z" fill="url(#lg-hood)" stroke="url(#lg-gold)" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- visage dans l'ombre -->
+  <path d="M60 38c-12 0-18 12-18 25 0 11 7 19 18 24 11-5 18-13 18-24 0-13-6-25-18-25z" fill="#010508"/>
+  <!-- yeux : innocent / imposteur -->
+  <path d="M45 60c4-4 9-4 12 1-4 3-9 3-12-1z" fill="#3ff4e6" filter="url(#lg-glow)"/>
+  <path d="M75 60c-4-4-9-4-12 1 4 3 9 3 12-1z" fill="#ff3347" filter="url(#lg-glow)"/>
+  <!-- gemme -->
+  <path d="M60 104l5 6-5 6-5-6z" fill="url(#lg-gold)"/>
+</svg>
