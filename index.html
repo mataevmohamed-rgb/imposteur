@@ -173,6 +173,12 @@ button.loseb{background:linear-gradient(#a3202b,#4a0810);border-color:var(--red)
 .langs button.on{border-color:var(--hex);color:#f0fffd;background:linear-gradient(#0a6a78,#05304a)}
 /* Onglet Réseaux en haut */
 .topbar{position:sticky;top:0;z-index:40;display:flex;justify-content:flex-end;padding:8px 12px;background:linear-gradient(rgba(1,10,19,.95),rgba(1,10,19,.75));border-bottom:1px solid rgba(120,90,40,.5);backdrop-filter:blur(6px)}
+.topbar{align-items:center;gap:8px}
+.toplink{font:600 15px Cinzel,serif;color:var(--gold);text-decoration:none;padding:8px 14px;border:1px solid transparent}
+.toplink:hover,.toplink:focus-visible{border-color:var(--gold2);outline:none}
+.legal{scroll-margin-top:70px}
+.legal h3{font:700 17px Cinzel,serif;color:var(--gold);margin:18px 0 6px}
+.legal ul{margin:0 0 12px;padding-left:20px;font-size:15px}.legal li{margin:0 0 6px}
 .topbar>button{min-height:40px;padding:6px 16px;font-size:15px;box-shadow:none;border-width:1px}
 .topbar>button[aria-expanded="true"]{border-color:var(--hex);color:#f0fffd}
 .socials{position:absolute;top:calc(100% + 6px);right:12px;width:min(300px,calc(100vw - 24px));padding:8px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--gold2);box-shadow:0 20px 40px -10px #000}
@@ -215,7 +221,8 @@ button.loseb{background:linear-gradient(#a3202b,#4a0810);border-color:var(--red)
 </svg>
 <!-- Onglet Réseaux -->
 <nav class="topbar">
-  <button id="socbtn" class="ghost" aria-expanded="false" aria-controls="socials" data-t="socials"></button>
+  <a class="toplink" href="#regles" data-t="rulesLink"></a>
+  <button id="socbtn"class="ghost" aria-expanded="false" aria-controls="socials" data-t="socials"></button>
   <div class="socials hide" id="socials"></div>
 </nav>
 <main>
@@ -237,11 +244,12 @@ button.loseb{background:linear-gradient(#a3202b,#4a0810);border-color:var(--red)
       <p class="err" id="err"></p>
     </div>
     <div class="adslot hide"></div>
-    <p class="fine"><span data-t="fine"></span><br><a href="#mentions" data-t="legalLink"></a> · <a href="#confidentialite" data-t="privacyLink"></a></p>
+    <p class="fine"><span data-t="fine"></span><br><a href="#regles" data-t="rulesLink"></a> · <a href="#mentions" data-t="legalLink"></a> · <a href="#confidentialite" data-t="privacyLink"></a></p>
   </section>
 
   <!-- Pages légales -->
   <section id="legal" class="hide">
+    <div class="box legal" id="regles-box" data-th="rulesHtml"></div>
     <div class="box legal" id="mentions-box" data-th="legalHtml"></div>
     <div class="box legal" id="confidentialite-box" data-th="privacyHtml"></div>
     <a class="backbtn" href="#" data-t="back"></a>
@@ -621,6 +629,123 @@ const SOCIALS=[
   {id:'momo',name:'Discord de Momo',url:'',subKey:'socMomo',color:'#5865f2',path:'M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4-2 1 1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z'},
   {id:'tipeee',name:'Tipeee',url:'',subKey:'socTip',color:'#e5465d',path:'M12 21s-7.5-4.6-9.5-9.3C1 8.2 3.2 4.5 6.8 4.5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3 3.6 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z'},
 ];
+// Page « Règles du jeu » (#regles)
+Object.assign(I18N.fr,{rulesLink:'Règles',rulesHtml:`<h2>Règles du jeu</h2>
+<p><b>Qui est l’imposteur ?</b> est un jeu à faire pendant une vraie partie de League of Legends, entre 5 amis dans la même équipe. Chacun ouvre le site sur son PC. Le serveur choisit en secret un imposteur parmi vous : son but est de faire perdre la game sans se faire repérer. Les 4 autres sont innocents : ils doivent gagner la game et démasquer l’imposteur.</p>
+<h3>1. Créer la partie</h3>
+<p>Un joueur crée la partie et devient l’hôte. Il partage le code à 4 lettres (ou le lien d’invitation) avec les 4 autres. L’hôte choisit le nombre de games de la série (de 1 à 10), puis lance quand vous êtes 5.</p>
+<h3>2. Découvrir son rôle</h3>
+<p>Chaque joueur voit, sur son écran seulement : son rôle (imposteur ou innocent), sa lane, son champion tiré au hasard, puis il choisit la difficulté de sa quête secrète. Ne montrez pas votre écran aux autres !</p>
+<h3>3. Les quêtes secrètes</h3>
+<p>Tout le monde a une quête, imposteur comme innocents : une facile (10 pts), moyenne (20 pts) ou difficile (30 pts), adaptée à ta lane. Par exemple : faire un double kill, poser 30 wards, faire passer le support pour l’imposteur… Les quêtes rendent tout le monde un peu suspect : un innocent qui joue bizarrement accomplit peut-être juste sa quête.</p>
+<h3>4. Jouer la game</h3>
+<p>Lancez votre partie de LoL normalement. L’imposteur essaie de saboter discrètement (mauvais engages, morts « par accident », objectifs laissés…). Quand la game est finie, l’hôte clique sur « Fin de game » et indique si c’est une victoire ou une défaite.</p>
+<h3>5. Le débat</h3>
+<p>Chaque joueur a 1 minute pour parler, dans un ordre tiré au hasard : défendez-vous, accusez, expliquez vos actions. Celui qui parle peut passer son tour quand il a fini.</p>
+<h3>6. Le vote</h3>
+<p>Chacun vote contre le joueur qu’il pense être l’imposteur (on ne peut pas voter pour soi). Le vote reste secret jusqu’à la fin. Ensuite, l’imposteur est révélé à tout le monde.</p>
+<h3>7. Valider les quêtes</h3>
+<p>Les quêtes de chacun sont dévoilées une par une. Vous en discutez ensemble, puis l’hôte indique si chaque quête est réussie ou ratée.</p>
+<h3>8. Les points</h3>
+<ul>
+<li><b>Innocents :</b> une cagnotte de 100 pts (150 pts si l’équipe a gagné la game) est partagée entre les innocents qui ont voté contre l’imposteur.</li>
+<li><b>Imposteur :</b> si personne ne l’a trouvé, il gagne 100 pts (70 pts si l’équipe a quand même gagné). Sinon, il gagne 10 pts par innocent qui ne l’a pas trouvé, plus 20 pts si l’équipe a perdu.</li>
+<li><b>Quêtes :</b> chaque quête réussie rapporte ses points (10, 20 ou 30) à celui qui l’a faite.</li>
+</ul>
+<p>Le classement s’additionne sur toute la série. À la fin, le joueur avec le plus de points est le gagnant de la soirée.</p>
+<h3>Conseils</h3>
+<ul>
+<li>Imposteur : ne sabote pas trop fort, une défaite écrasante te rend vite suspect.</li>
+<li>Innocents : regardez les détails (TP en retard, wards jamais posées, morts répétées au même endroit).</li>
+<li>Chacun peut jouer dans sa langue : choisissez FR, EN, ES ou PT en haut de l’accueil.</li>
+</ul>`});
+Object.assign(I18N.en,{rulesLink:'Rules',rulesHtml:`<h2>How to play</h2>
+<p><b>Who’s the impostor?</b> is a game you play during a real League of Legends match, with 5 friends on the same team. Everyone opens the site on their own PC. The server secretly picks one impostor: their goal is to make the team lose without getting caught. The other 4 are innocent: they must win the game and unmask the impostor.</p>
+<h3>1. Create the game</h3>
+<p>One player creates the game and becomes the host. They share the 4-letter code (or the invite link) with the other 4. The host picks how many games the series lasts (1 to 10), then starts once there are 5 of you.</p>
+<h3>2. Discover your role</h3>
+<p>Each player sees, on their own screen only: their role (impostor or innocent), their lane, a random champion, then they pick the difficulty of their secret quest. Don’t show your screen to the others!</p>
+<h3>3. Secret quests</h3>
+<p>Everyone gets a quest, impostor and innocents alike: easy (10 pts), medium (20 pts) or hard (30 pts), matched to your lane. For example: get a double kill, place 30 wards, make the support look like the impostor… Quests make everyone a little suspicious: an innocent playing strangely might just be doing their quest.</p>
+<h3>4. Play the match</h3>
+<p>Play your LoL match as usual. The impostor tries to sabotage quietly (bad engages, “accidental” deaths, giving up objectives…). When the match is over, the host clicks “Game over” and says whether it was a victory or a defeat.</p>
+<h3>5. The debate</h3>
+<p>Each player has 1 minute to talk, in a random order: defend yourself, accuse others, explain your plays. The speaker can end their turn early.</p>
+<h3>6. The vote</h3>
+<p>Everyone votes for the player they think is the impostor (you can’t vote for yourself). Votes stay secret until the end. Then the impostor is revealed to everyone.</p>
+<h3>7. Judge the quests</h3>
+<p>Each player’s quest is revealed one by one. You talk it over, then the host marks each quest as done or failed.</p>
+<h3>8. Points</h3>
+<ul>
+<li><b>Innocents:</b> a pot of 100 pts (150 pts if the team won the match) is shared between the innocents who voted for the impostor.</li>
+<li><b>Impostor:</b> if nobody found them, they get 100 pts (70 pts if the team still won). Otherwise they get 10 pts for each innocent who missed them, plus 20 pts if the team lost.</li>
+<li><b>Quests:</b> each completed quest gives its points (10, 20 or 30) to the player who did it.</li>
+</ul>
+<p>Points add up over the whole series. At the end, the player with the most points is the winner of the night.</p>
+<h3>Tips</h3>
+<ul>
+<li>Impostor: don’t sabotage too hard, a crushing defeat makes you suspicious fast.</li>
+<li>Innocents: watch the details (late TPs, wards never placed, repeated deaths in the same spot).</li>
+<li>Everyone can play in their own language: pick FR, EN, ES or PT at the top of the home page.</li>
+</ul>`});
+Object.assign(I18N.es,{rulesLink:'Reglas',rulesHtml:`<h2>Cómo se juega</h2>
+<p><b>¿Quién es el impostor?</b> es un juego para una partida real de League of Legends, entre 5 amigos del mismo equipo. Cada uno abre la web en su PC. El servidor elige en secreto a un impostor: su objetivo es hacer perder la partida sin que lo descubran. Los otros 4 son inocentes: deben ganar la partida y desenmascarar al impostor.</p>
+<h3>1. Crear la partida</h3>
+<p>Un jugador crea la partida y se convierte en el anfitrión. Comparte el código de 4 letras (o el enlace de invitación) con los otros 4. El anfitrión elige cuántas partidas dura la serie (de 1 a 10) y empieza cuando estéis los 5.</p>
+<h3>2. Descubrir tu rol</h3>
+<p>Cada jugador ve, solo en su pantalla: su rol (impostor o inocente), su línea, un campeón al azar, y luego elige la dificultad de su misión secreta. ¡No enseñes tu pantalla a los demás!</p>
+<h3>3. Las misiones secretas</h3>
+<p>Todos tienen una misión, el impostor y los inocentes: fácil (10 pts), media (20 pts) o difícil (30 pts), adaptada a tu línea. Por ejemplo: hacer un double kill, poner 30 wards, hacer pasar al support por el impostor… Las misiones hacen que todos parezcan un poco sospechosos: un inocente que juega raro quizá solo esté cumpliendo su misión.</p>
+<h3>4. Jugar la partida</h3>
+<p>Jugad vuestra partida de LoL con normalidad. El impostor intenta sabotear con disimulo (malos engages, muertes «por accidente», objetivos regalados…). Al terminar, el anfitrión pulsa «Fin de la partida» e indica si fue victoria o derrota.</p>
+<h3>5. El debate</h3>
+<p>Cada jugador tiene 1 minuto para hablar, en orden aleatorio: defiéndete, acusa, explica tus jugadas. Quien habla puede pasar el turno cuando termine.</p>
+<h3>6. La votación</h3>
+<p>Cada uno vota al jugador que cree que es el impostor (no puedes votarte a ti mismo). Los votos son secretos hasta el final. Después se revela el impostor a todos.</p>
+<h3>7. Juzgar las misiones</h3>
+<p>Las misiones se muestran una por una. Lo habláis entre todos y el anfitrión marca cada misión como cumplida o fallida.</p>
+<h3>8. Los puntos</h3>
+<ul>
+<li><b>Inocentes:</b> un bote de 100 pts (150 pts si el equipo ganó la partida) se reparte entre los inocentes que votaron al impostor.</li>
+<li><b>Impostor:</b> si nadie lo descubrió, gana 100 pts (70 pts si el equipo ganó igualmente). Si no, gana 10 pts por cada inocente que no lo descubrió, más 20 pts si el equipo perdió.</li>
+<li><b>Misiones:</b> cada misión cumplida da sus puntos (10, 20 o 30) a quien la hizo.</li>
+</ul>
+<p>Los puntos se suman durante toda la serie. Al final, el jugador con más puntos es el ganador de la noche.</p>
+<h3>Consejos</h3>
+<ul>
+<li>Impostor: no sabotees demasiado, una derrota aplastante te hace sospechoso enseguida.</li>
+<li>Inocentes: fijaos en los detalles (TP tardíos, wards que nunca se ponen, muertes repetidas en el mismo sitio).</li>
+<li>Cada uno puede jugar en su idioma: elige FR, EN, ES o PT arriba en la página de inicio.</li>
+</ul>`});
+Object.assign(I18N.pt,{rulesLink:'Regras',rulesHtml:`<h2>Como se joga</h2>
+<p><b>Quem é o impostor?</b> é um jogo para fazer durante uma partida real de League of Legends, entre 5 amigos da mesma equipa. Cada um abre o site no seu PC. O servidor escolhe em segredo um impostor: o objetivo dele é fazer a equipa perder sem ser descoberto. Os outros 4 são inocentes: têm de ganhar o jogo e desmascarar o impostor.</p>
+<h3>1. Criar a partida</h3>
+<p>Um jogador cria a partida e torna-se o anfitrião. Partilha o código de 4 letras (ou o link de convite) com os outros 4. O anfitrião escolhe quantos jogos dura a série (de 1 a 10) e começa quando forem 5.</p>
+<h3>2. Descobrir o teu papel</h3>
+<p>Cada jogador vê, só no seu ecrã: o seu papel (impostor ou inocente), a sua lane, um campeão ao acaso, e depois escolhe a dificuldade da sua missão secreta. Não mostres o teu ecrã aos outros!</p>
+<h3>3. As missões secretas</h3>
+<p>Todos têm uma missão, o impostor e os inocentes: fácil (10 pts), média (20 pts) ou difícil (30 pts), adaptada à tua lane. Por exemplo: fazer um double kill, colocar 30 wards, fazer o support parecer o impostor… As missões deixam todos um pouco suspeitos: um inocente a jogar de forma estranha pode estar só a cumprir a sua missão.</p>
+<h3>4. Jogar o jogo</h3>
+<p>Joguem a vossa partida de LoL normalmente. O impostor tenta sabotar com discrição (maus engages, mortes «por acidente», objetivos oferecidos…). Quando o jogo acaba, o anfitrião clica em «Fim do jogo» e indica se foi vitória ou derrota.</p>
+<h3>5. O debate</h3>
+<p>Cada jogador tem 1 minuto para falar, por ordem aleatória: defende-te, acusa, explica as tuas jogadas. Quem está a falar pode passar a vez quando acabar.</p>
+<h3>6. A votação</h3>
+<p>Cada um vota no jogador que acha que é o impostor (não podes votar em ti). Os votos ficam secretos até ao fim. Depois, o impostor é revelado a todos.</p>
+<h3>7. Avaliar as missões</h3>
+<p>As missões são mostradas uma a uma. Falam sobre isso e o anfitrião marca cada missão como cumprida ou falhada.</p>
+<h3>8. Os pontos</h3>
+<ul>
+<li><b>Inocentes:</b> um prémio de 100 pts (150 pts se a equipa ganhou o jogo) é dividido entre os inocentes que votaram no impostor.</li>
+<li><b>Impostor:</b> se ninguém o descobriu, ganha 100 pts (70 pts se a equipa ganhou na mesma). Caso contrário, ganha 10 pts por cada inocente que não o descobriu, mais 20 pts se a equipa perdeu.</li>
+<li><b>Missões:</b> cada missão cumprida dá os seus pontos (10, 20 ou 30) a quem a fez.</li>
+</ul>
+<p>Os pontos somam-se durante toda a série. No fim, o jogador com mais pontos é o vencedor da noite.</p>
+<h3>Dicas</h3>
+<ul>
+<li>Impostor: não sabotes demasiado, uma derrota esmagadora torna-te logo suspeito.</li>
+<li>Inocentes: atenção aos detalhes (TP atrasados, wards nunca colocadas, mortes repetidas no mesmo sítio).</li>
+<li>Cada um pode jogar na sua língua: escolhe FR, EN, ES ou PT no topo da página inicial.</li>
+</ul>`});
 Object.assign(I18N.fr,{socials:'Réseaux',socDiscord:'Le Discord du jeu',socMomo:'Ma communauté',socTip:'Soutenir le site'});
 Object.assign(I18N.en,{socials:'Socials',socDiscord:'The game’s Discord',socMomo:'My community',socTip:'Support the site'});
 Object.assign(I18N.es,{socials:'Redes',socDiscord:'El Discord del juego',socMomo:'Mi comunidad',socTip:'Apoyar la web'});
@@ -722,9 +847,18 @@ function fillAds(sec){
 }
 
 // Pages légales (#mentions, #confidentialite)
-const legalHash=()=>/^#(mentions|confidentialite)$/.test(location.hash);
+const legalHash=()=>/^#(regles|mentions|confidentialite)$/.test(location.hash);
 function route(){
-  if(legalHash()){show('legal');const b=$(location.hash.slice(1)+'-box');if(b)b.scrollIntoView();return true}
+  if(legalHash()){
+    show('legal');
+    // Les règles s'affichent seules ; les mentions et la confidentialité ensemble
+    const rules=location.hash==='#regles';
+    $('regles-box').classList.toggle('hide',!rules);
+    $('mentions-box').classList.toggle('hide',rules);
+    $('confidentialite-box').classList.toggle('hide',rules);
+    const b=$(location.hash.slice(1)+'-box');if(b)b.scrollIntoView();
+    return true;
+  }
   return false;
 }
 addEventListener('hashchange',()=>{if(!route()){if(st)render();else show('home');scrollTo(0,0)}});
