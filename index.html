@@ -56,7 +56,7 @@ button.ghost{border-color:var(--gold2);background:transparent;color:var(--gold)}
 .off .pn{opacity:.45}
 .players button{min-height:40px;padding:6px 16px;font-size:14px}
 .players li.mine{border-color:var(--hex);box-shadow:inset 3px 0 0 var(--hex)}
-.card{perspective:1400px;height:clamp(300px,56vh,400px);cursor:pointer;user-select:none;-webkit-user-select:none;margin-bottom:16px}
+.card{perspective:1400px;height:clamp(380px,64vh,470px);cursor:pointer;user-select:none;-webkit-user-select:none;margin-bottom:16px}
 .inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
 .card.on .inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px;text-align:center;border:2px solid var(--gold);box-shadow:inset 0 0 0 6px #010a13,inset 0 0 0 7px var(--gold2),0 24px 50px -20px #000}
@@ -80,7 +80,83 @@ button.ghost{border-color:var(--gold2);background:transparent;color:var(--gold)}
 .win{color:var(--hex);text-shadow:0 0 16px rgba(10,200,185,.6)}.lose{color:var(--red)}
 .status{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mute);font-size:15px;margin-bottom:16px}
 .status button{min-height:40px;padding:6px 16px;font-size:14px}
+.sbtns{display:flex;gap:8px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#010a13;border:1px solid var(--gold);color:var(--goldl);padding:10px 18px;font-weight:600;transition:opacity .3s;pointer-events:none}
+.pts{font:800 16px Cinzel,serif;color:var(--gold);white-space:nowrap;min-width:4.5ch;text-align:right}
+.gain{font:800 clamp(26px,7vw,34px)/1.1 Cinzel,serif;margin:10px 0 0;color:var(--gold);text-shadow:0 0 16px rgba(200,170,110,.5)}
+.rank{font:800 15px Cinzel,serif;color:var(--mute);width:2ch;text-align:center;flex:none}
+.players li.first .rank{color:var(--gold)}
+.vbtn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.vbtn button{min-height:72px;font-size:20px}
+button.winb{background:linear-gradient(#0ac8b9,#005a82);border-color:#0ac8b9}
+button.loseb{background:linear-gradient(#a3202b,#4a0810);border-color:var(--red)}
+.qcard{display:flex;flex-direction:column;gap:2px;margin-top:4px;padding:8px 12px;border-top:1px solid rgba(200,170,110,.4);max-width:34ch;font-size:15px;color:#f0e6d2}
+.qh{font:600 12px Cinzel,serif;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+.qmeta{font-size:13px;color:var(--gold)}
+.louche{color:#ffb35c}
+.qdecl h2{margin-bottom:6px}
+.qdecl p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.qbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qbtns button.on{background:linear-gradient(#0ac8b9,#005a82);border-color:#0ac8b9;color:#f0fffd}
+.qbtns.qsmall{display:flex;gap:6px;flex:none}
+.qbtns.qsmall button{min-height:40px;width:44px;padding:0;font-size:18px}
+.qbtns button.on.fail{background:linear-gradient(#a3202b,#4a0810);border-color:var(--red)}
+.qline{display:flex;flex-direction:column;flex:1;min-width:0}
+.qline small{color:var(--mute);font-size:14px;line-height:1.3}
+.step{text-align:center;min-height:min(70vh,520px);display:flex;flex-direction:column;justify-content:center}
+.step.imp{border-color:var(--red);background:radial-gradient(circle at 50% 35%,rgba(224,65,76,.35),transparent 60%),linear-gradient(#3a0610,#0b0105)}
+.step.inn{border-color:var(--hex);background:radial-gradient(circle at 50% 35%,rgba(10,200,185,.28),transparent 60%),linear-gradient(#06304a,#010a13)}
+.stepn{font:600 13px Cinzel,serif;letter-spacing:.12em;color:var(--mute);margin:0 0 10px;text-transform:uppercase}
+.steplabel{font:600 15px Cinzel,serif;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin:0}
+.stepval{font:800 clamp(38px,11vw,60px)/1.05 Cinzel,serif;margin:10px 0;color:#fff;animation:pop .45s cubic-bezier(.3,1.4,.5,1)}
+.stepsub{color:#e6dccb;margin:0 auto;max-width:32ch}
+.step svg.big{width:clamp(110px,30vw,150px);margin:0 auto 14px;display:block;animation:pop .45s cubic-bezier(.3,1.4,.5,1)}
+.step.imp .stepval{color:#ffd3d6;text-shadow:0 0 22px rgba(224,65,76,.9)}
+.step.inn .stepval{color:#d8fffb;text-shadow:0 0 22px rgba(10,200,185,.9)}
+.stepval.hexv{color:var(--hex);text-shadow:0 0 22px rgba(10,200,185,.6)}
+.stepval.goldv{color:var(--gold);text-shadow:0 0 22px rgba(200,170,110,.6)}
+.stepq{font:600 clamp(20px,5vw,24px)/1.35 "Source Sans 3",sans-serif;color:#fff;margin:12px auto;max-width:28ch;animation:pop .45s cubic-bezier(.3,1.4,.5,1)}
+.champimg{display:block;height:clamp(170px,32vh,250px);aspect-ratio:308/560;object-fit:cover;margin:8px auto 4px;border:2px solid var(--gold);border-radius:4px;box-shadow:0 0 0 4px rgba(1,10,19,.9),0 0 0 5px rgba(200,170,110,.45),0 0 30px rgba(200,170,110,.35);animation:pop .45s cubic-bezier(.3,1.4,.5,1)}
+.stepval.champname{font-size:clamp(24px,6vw,32px);margin-top:6px}
+.mission{font:500 clamp(16px,4vw,18px)/1.4 "Source Sans 3",sans-serif;color:#f0e6d2;max-width:30ch;margin:12px auto 0;padding:10px 14px;border:1px solid rgba(200,170,110,.35);background:rgba(1,10,19,.45)}
+.step.imp .mission b{color:#ff6b6b}.step.inn .mission b{color:#5ff2e2}
+.talkav .av{width:64px;height:64px;margin:6px auto 0;display:block}
+.talktime{font:700 clamp(44px,12vw,60px)/1 Cinzel,serif;color:var(--hex);margin:14px 0 10px;font-variant-numeric:tabular-nums}
+.talktime.low{color:#ff6b6b}
+.talkbar{height:6px;background:rgba(200,170,110,.15);overflow:hidden}
+.talkbar span{display:block;height:100%;background:linear-gradient(90deg,var(--hex),var(--gold));transition:width .2s linear}
+.qwho{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.qwho .pn{flex:none;font-weight:700;color:#f0e6d2;font-size:18px}
+.step.qone,.step.talk{min-height:0;padding-top:26px;padding-bottom:26px}
+.qvotes{font-size:14px;color:var(--mute);margin:10px 0 0;line-height:1.6}.qvotes b{color:#f0e6d2}
+.tag.ok{color:#5ff2a0}.tag.ko{color:#ff6b6b}
+.impreveal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at center,#4a0a12,#010a13 70%);animation:irfade .4s ease}
+.impreveal.hide{display:none}
+.irin{text-align:center;max-width:900px}
+.irin svg{width:clamp(90px,16vw,140px);display:block;margin:0 auto 10px;filter:drop-shadow(0 0 28px rgba(224,65,76,.9));animation:pop .6s cubic-bezier(.3,1.4,.5,1)}
+.irlabel{font:700 clamp(16px,3vw,22px) Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;color:#f0e6d2;margin:0}
+.irname{font:800 clamp(56px,14vw,140px)/1.05 Cinzel,serif;color:#ff2a3d;margin:10px 0;word-break:break-word;text-shadow:0 0 30px rgba(255,42,61,.8),0 0 80px rgba(224,65,76,.5);animation:irname .8s .25s cubic-bezier(.3,1.5,.5,1) both}
+.irfound{font:600 clamp(16px,3vw,20px) "Source Sans 3",sans-serif;color:#f0e6d2;margin:6px 0 28px;animation:irfade .5s .8s both}
+.irin button{min-width:220px;animation:irfade .5s 1s both}
+@keyframes irfade{from{opacity:0}to{opacity:1}}
+@keyframes irname{from{opacity:0;transform:scale(2.2)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.impreveal,.irin svg,.irname,.irfound,.irin button{animation:none}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.stepval,.stepq,.step svg.big,.champimg{animation:none}}
+.gamerow{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
+.bigval{font:800 clamp(22px,6vw,28px)/1.15 Cinzel,serif;margin:4px 0 0;color:var(--hex);text-shadow:0 0 14px rgba(10,200,185,.45)}
+.qpickhelp{margin:0 0 12px;color:var(--mute);font-size:15px}
+.lvl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lvl button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px}
+.lvl small{font:600 13px "Source Sans 3",sans-serif;color:var(--gold)}
+.champ-s{color:var(--mute);font-size:14px;white-space:nowrap}
+.lanetag{font:600 12px Cinzel,serif;color:var(--hex);border:1px solid rgba(10,200,185,.5);padding:1px 6px;white-space:nowrap}
+.rounds{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.rounds button{min-height:44px;padding:0;font-size:16px}
+.rounds button.on{background:linear-gradient(#0ac8b9,#005a82);border-color:#0ac8b9;color:#f0fffd}
+.series{font:600 15px Cinzel,serif;color:var(--gold);text-align:center;margin:0}
+.champ{font:800 clamp(30px,8vw,42px)/1.1 Cinzel,serif;margin:6px 0;color:var(--gold);text-shadow:0 0 22px rgba(200,170,110,.7)}
+@media(max-width:420px){.rounds{grid-template-columns:repeat(5,1fr)}}
 .fine{font-size:13px;color:#5b5a56;text-align:center;margin:22px 0 0}
 @media(prefers-reduced-motion:reduce){.inner{transition:none}}
 </style>
@@ -132,11 +208,16 @@ button.ghost{border-color:var(--gold2);background:transparent;color:var(--gold)}
 
   <!-- Salon d'attente -->
   <section id="lobby" class="hide">
-    <div class="status"><span class="cz">Salon d'attente</span><button class="ghost leave">Quitter</button></div>
+    <div class="status"><span class="cz">Salon d'attente</span><span class="sbtns"><button class="ghost endser hide">Fin de série</button><button class="ghost leave">Quitter</button></span></div>
     <div class="box" style="text-align:center">
       <label>Code de la partie</label>
       <div class="bigcode" id="code"></div>
       <button id="copy" class="ghost" style="width:100%">Copier le lien d'invitation</button>
+    </div>
+    <div class="box">
+      <h2>Nombre de games</h2>
+      <div class="rounds" id="rounds"></div>
+      <p class="series" id="seriesinfo"></p>
     </div>
     <div class="box">
       <h2 id="count"></h2>
@@ -146,9 +227,19 @@ button.ghost{border-color:var(--gold2);background:transparent;color:var(--gold)}
     </div>
   </section>
 
+  <!-- Début de manche : rôle, lane, champion, quête, un écran à la fois -->
+  <section id="intro" class="hide">
+    <div class="status"><span id="iinfo"></span><span class="sbtns"><button class="ghost endser hide">Fin de série</button><button class="ghost leave">Quitter</button></span></div>
+    <div class="box step" id="stepbox">
+      <p class="stepn" id="stepn"></p>
+      <div id="stepbody"></div>
+      <button id="stepnext" class="main" style="width:100%;margin-top:22px">Suivant</button>
+    </div>
+  </section>
+
   <!-- Manche en cours -->
   <section id="game" class="hide">
-    <div class="status"><span id="ginfo"></span><button class="ghost leave">Quitter</button></div>
+    <div class="status"><span id="ginfo"></span><span class="sbtns"><button class="ghost endser hide">Fin de série</button><button class="ghost leave">Quitter</button></span></div>
     <div class="card" id="card" role="button" tabindex="0" aria-label="Retourner ma carte">
       <div class="inner">
         <div class="face back">
@@ -160,34 +251,121 @@ button.ghost{border-color:var(--gold2);background:transparent;color:var(--gold)}
           <svg viewBox="0 0 120 120" aria-hidden="true"><use id="fronticon" href="#shield"/></svg>
           <p class="role" id="role"></p>
           <p id="desc"></p>
+          <div class="qcard"><span class="qh">Quête secrète</span><span id="qtext"></span><span class="qmeta" id="qmeta"></span></div>
         </div>
       </div>
     </div>
+    <div class="box mygame">
+      <div class="gamerow"><div><span class="qh">Ta lane</span><p class="bigval" id="mylane"></p></div><div><span class="qh">Ton champion</span><p class="bigval" id="mychamp"></p></div></div>
+      <div id="qpick">
+        <h2 style="margin-top:16px">Choisis ta quête</h2>
+        <p class="qpickhelp">Une quête secrète au hasard pour ta lane. Choix définitif : elle s’affichera sur ta carte.</p>
+        <div class="lvl"><button data-lvl="1">Facile<small>10 pts</small></button><button data-lvl="2">Moyenne<small>20 pts</small></button><button data-lvl="3">Difficile<small>30 pts</small></button></div>
+      </div>
+    </div>
+    <div class="box">
+      <h2>La game est en cours</h2>
+      <ul class="players" id="gplayers"></ul>
+      <button id="endgame" class="main hide" style="width:100%;margin-top:16px">Fin de game</button>
+      <p class="tag" id="endgamehelp" style="text-align:center;margin:12px 0 0"></p>
+    </div>
+  </section>
+
+  <!-- Après la game : victoire/défaite, puis les quêtes une par une -->
+  <section id="verdictsec" class="hide">
+    <div class="status"><span id="vinfo"></span><span class="sbtns"><button class="ghost endser hide">Fin de série</button><button class="ghost leave">Quitter</button></span></div>
+    <div class="box" id="resbox" style="text-align:center">
+      <h2>Fin de la game</h2>
+      <p id="vtext" style="margin:0 0 14px;color:var(--mute)"></p>
+      <div class="vbtn" id="vbtns">
+        <button class="winb" data-win="1">Victoire</button>
+        <button class="loseb" data-win="0">Défaite</button>
+      </div>
+    </div>
+    <div class="box result" id="impbox">
+      <svg class="crest" viewBox="0 0 120 120" aria-hidden="true" style="width:70px;filter:drop-shadow(0 0 18px rgba(224,65,76,.7))"><use href="#blade"/></svg>
+      <p class="sub" style="margin:0">L'imposteur était</p>
+      <p class="big" id="qimpname"></p>
+      <p class="tag" id="qimpfound" style="margin:6px 0 0"></p>
+      <p class="qvotes" id="qvotes"></p>
+    </div>
+    <div class="box step qone" id="qonebox">
+      <p class="stepn" id="qonen"></p>
+      <div id="qone"></div>
+      <div class="vbtn" id="qonebtns"><button class="winb" data-q="1">✓ Réussie</button><button class="loseb" data-q="0">✗ Ratée</button></div>
+      <button id="qback" class="ghost hide" style="margin-top:12px">← Corriger la précédente</button>
+      <p class="tag" id="qonewait" style="margin:14px 0 0"></p>
+    </div>
+    <div class="box qdecl" id="qlistbox"><h2>Quêtes jugées</h2><ul class="players" id="qjudge"></ul></div>
+  </section>
+
+  <!-- Tours de parole : 1 minute chacun -->
+  <section id="talksec" class="hide">
+    <div class="status"><span id="tinfo"></span><span class="sbtns"><button class="ghost endser hide">Fin de série</button><button class="ghost leave">Quitter</button></span></div>
+    <div class="box step talk">
+      <p class="stepn" id="talkn"></p>
+      <p class="steplabel">C’est au tour de</p>
+      <div id="talkwho"></div>
+      <p class="talktime" id="talktime"></p>
+      <div class="talkbar"><span id="talkbar"></span></div>
+      <button id="talkskip" class="main hide" style="width:100%;margin-top:18px"></button>
+    </div>
+    <div class="box"><h2>Ordre de parole</h2><ul class="players" id="talkorder"></ul></div>
+  </section>
+
+  <!-- Vote -->
+  <section id="votesec" class="hide">
+    <div class="status"><span id="voinfo"></span><span class="sbtns"><button class="ghost endser hide">Fin de série</button><button class="ghost leave">Quitter</button></span></div>
     <div class="box">
       <h2>Votez contre le suspect</h2>
-      <ul class="players" id="gplayers"></ul>
-      <button id="reveal" class="ghost hide" style="width:100%;margin-top:16px">Révéler sans attendre les votes</button>
+      <ul class="players" id="vplayers"></ul>
+      <button id="reveal" class="ghost hide" style="width:100%;margin-top:16px">Arrêter les votes sans attendre</button>
     </div>
   </section>
 
   <!-- Résultat -->
   <section id="end" class="hide">
-    <div class="status"><span id="einfo"></span><button class="ghost leave">Quitter</button></div>
-    <div class="box result">
+    <div class="status"><span id="einfo"></span><span class="sbtns"><button class="ghost endser hide">Fin de série</button><button class="ghost leave">Quitter</button></span></div>
+    <div class="box result hide" id="finalbox">
+      <svg class="crest" viewBox="0 0 120 120" aria-hidden="true" style="width:90px"><use href="#crest"/></svg>
+      <p class="sub" style="margin:0">Fin de la série · gagnant de la soirée</p>
+      <p class="champ" id="champ"></p>
+      <p class="series" id="champpts"></p>
+    </div>
+    <div class="box result" id="roundbox">
       <svg class="crest" viewBox="0 0 120 120" aria-hidden="true" style="width:90px;filter:drop-shadow(0 0 18px rgba(224,65,76,.7))"><use href="#blade"/></svg>
       <p class="sub" style="margin:0">L'imposteur était</p>
       <p class="big" id="impname"></p>
       <p class="verdict" id="verdict"></p>
+      <p class="gain" id="mygain"></p>
+    </div>
+    <div class="box" id="votesbox">
+      <h2>Les votes de la manche</h2>
+      <ul class="players" id="eplayers"></ul>
+    </div>
+    <div class="box" id="questsbox">
+      <h2>Les quêtes de la manche</h2>
+      <ul class="players" id="qplayers"></ul>
     </div>
     <div class="box">
-      <h2>Les votes</h2>
-      <ul class="players" id="eplayers"></ul>
+      <h2>Classement</h2>
+      <ul class="players" id="ranking"></ul>
       <button id="again" class="main" style="width:100%;margin-top:16px">Nouvelle manche</button>
-      <p class="tag" id="waithost" style="text-align:center;margin:12px 0 0">L'hôte va lancer la prochaine manche.</p>
+      <p class="tag" id="waithost" style="text-align:center;margin:12px 0 0"></p>
     </div>
   </section>
 </main>
 <div class="toast" id="toast" style="opacity:0"></div>
+<!-- Révélation de l'imposteur, plein écran -->
+<div class="impreveal hide" id="impreveal" role="dialog" aria-label="L'imposteur était">
+  <div class="irin">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#blade"/></svg>
+    <p class="irlabel">L'imposteur était</p>
+    <p class="irname" id="irname"></p>
+    <p class="irfound" id="irfound"></p>
+    <button id="irok" class="main">Voir les quêtes</button>
+  </div>
+</div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -195,14 +373,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const COLORS=['#0ac8b9','#c8aa6e','#e0414c','#7b5cff','#3fb950'];
 const av=(i,name)=>`<svg class="av" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1 39 20 20 39 1 20z" fill="#010a13" stroke="${COLORS[i%COLORS.length]}" stroke-width="2"/><path d="M20 6 34 20 20 34 6 20z" fill="${COLORS[i%COLORS.length]}" opacity=".18"/><text x="20" y="26" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" font-size="16" fill="#f0e6d2">${esc((name||'?').charAt(0).toUpperCase())}</text></svg>`;
 const sess={get(){try{return JSON.parse(sessionStorage.getItem('imp')||'null')}catch(e){return null}},set(v){try{v?sessionStorage.setItem('imp',JSON.stringify(v)):sessionStorage.removeItem('imp')}catch(e){}}};
-let me=sess.get(),es=null,st=null,lastRound=-1;
+let me=sess.get(),es=null,st=null,lastRound=-1,talkDeadline=0;
 
 try{$('name').value=localStorage.getItem('imp-name')||''}catch(e){}
 const qc=new URLSearchParams(location.search).get('c');
 if(qc)$('joincode').value=qc.toUpperCase().slice(0,4);
 
 function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,1800)}
-function show(id){for(const s of ['home','lobby','game','end'])$(s).classList.toggle('hide',s!==id)}
+function show(id){for(const s of ['home','lobby','intro','game','verdictsec','talksec','votesec','end'])$(s).classList.toggle('hide',s!==id)}
 
 async function api(action,body){
   const r=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -215,7 +393,7 @@ const act=(a,extra={})=>api(a,{code:me.code,token:me.token,...extra});
 function connect(){
   if(es)es.close();
   es=new EventSource(`/api/events?code=${encodeURIComponent(me.code)}&token=${encodeURIComponent(me.token)}`);
-  es.onmessage=e=>{st=JSON.parse(e.data);render()};
+  es.onmessage=e=>{st=JSON.parse(e.data);if(st.talkLeft!==undefined)talkDeadline=Date.now()+st.talkLeft;render()};
   es.onerror=()=>{if(es.readyState===2){reset();$('err').textContent='Partie introuvable ou terminée.'}};
 }
 function reset(){if(es)es.close();es=null;me=null;st=null;sess.set(null);show('home')}
@@ -243,29 +421,119 @@ $('copy').onclick=async()=>{
   const link=location.origin+'/?c='+st.code;
   try{await navigator.clipboard.writeText(link);toast('Lien copié')}catch(e){toast(link)}
 };
-$('start').onclick=()=>act('start').catch(e=>$('lerr').textContent=e.message);
-$('again').onclick=()=>act('start').catch(e=>toast(e.message));
+$('start').onclick=()=>act(st.ended?'newseries':'start').catch(e=>$('lerr').textContent=e.message);
+$('again').onclick=()=>act(st.ended?'newseries':'start').catch(e=>toast(e.message));
+// Fin de série : 2 clics (le 1er demande confirmation dans le bouton lui-même, sans fenêtre)
+for(const b of document.querySelectorAll('.endser'))b.onclick=()=>{
+  if(b.dataset.armed){act('endseries').catch(e=>toast(e.message));return}
+  b.dataset.armed=1;b.textContent='Sûr ? Re-clique';
+  setTimeout(()=>{delete b.dataset.armed;b.textContent='Fin de série'},3000);
+};
+$('rounds').innerHTML=Array.from({length:10},(_,i)=>`<button data-n="${i+1}">${i+1}</button>`).join('');
+$('rounds').onclick=e=>{const b=e.target.closest('button[data-n]');if(b&&!b.disabled)act('config',{total:+b.dataset.n}).catch(err=>toast(err.message))};
 $('reveal').onclick=()=>act('reveal').catch(e=>toast(e.message));
+$('endgame').onclick=()=>act('endgame').catch(e=>toast(e.message));
+$('qonebtns').onclick=e=>{const b=e.target.closest('button[data-q]');if(b)act('quest',{target:st.qorder[st.qidx],done:b.dataset.q==='1'}).catch(err=>toast(err.message))};
+$('qback').onclick=()=>act('questback').catch(e=>toast(e.message));
+$('talkskip').onclick=()=>act('skiptalk',{idx:st.talkIdx}).catch(e=>toast(e.message));
+// Compte à rebours du tour de parole
+setInterval(()=>{
+  if(!st||st.phase!=='talk')return;
+  const left=Math.max(0,talkDeadline-Date.now()),s=Math.ceil(left/1000);
+  $('talktime').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+  $('talktime').classList.toggle('low',s<=10);
+  $('talkbar').style.width=`${100*left/(st.talkSecs*1000)}%`;
+},200);
 for(const b of document.querySelectorAll('.leave'))b.onclick=()=>{act('leave').catch(()=>{});reset()};
 const flip=()=>$('card').classList.toggle('on');
 $('card').onclick=flip;
 $('card').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
-$('gplayers').onclick=e=>{const b=e.target.closest('button[data-v]');if(b)act('vote',{target:b.dataset.v}).catch(err=>toast(err.message))};
+$('vbtns').onclick=e=>{const b=e.target.closest('button[data-win]');if(b)act('result',{win:b.dataset.win==='1'}).catch(err=>toast(err.message))};
+const pts=n=>`${n} pt${Math.abs(n)>1?'s':''}`;
+const LANES={top:'Top',jungle:'Jungle',mid:'Mid',adc:'ADC',support:'Support'};
+const laneTag=l=>l?`<span class="lanetag">${LANES[l]}</span>`:'';
+const laneLine=p=>p.lane?`${laneTag(p.lane)} <span class="champ-s">${esc(p.champ||'')}</span>`:'';
+const qText=q=>q.t?`${esc(q.t)}${q.louche?' <span class="louche">(louche)</span>':''}`:'<i>Pas de quête choisie</i>';
+// Intro de manche : 0 rôle, 1 lane, 2 champion, 3 quête, 4 fini (mémorisé pour la manche, même si on recharge)
+const stepKey=()=>`imp-step-${st.code}-${st.round}`;
+const getStep=()=>{try{return +(sessionStorage.getItem(stepKey())||0)}catch(e){return 0}};
+const setStep=n=>{try{sessionStorage.setItem(stepKey(),n)}catch(e){}render()};
+$('stepnext').onclick=()=>setStep(getStep()+1);
+$('stepbody').onclick=e=>{const b=e.target.closest('button[data-lvl]');if(b)act('pickquest',{level:+b.dataset.lvl}).catch(err=>toast(err.message))};
+let introKey='';
+function renderIntro(step){
+  // Ne pas redessiner (ni rejouer l'animation) quand un autre joueur agit
+  const k=`${st.round}|${step}|${st.quest?st.quest.t:''}`;if(k===introKey)return;introKey=k;
+  const meP=st.players.find(p=>p.id===st.me)||{},imp=st.role==='imposteur';
+  $('stepn').textContent=`Étape ${step+1} / 4`;
+  $('stepbox').className='box step'+(step===0?(imp?' imp':' inn'):'');
+  let h='',next=true,label='Suivant';
+  if(step===0){
+    h=`<svg class="big" viewBox="0 0 120 120" aria-hidden="true"><use href="${imp?'#blade':'#shield'}"/></svg><p class="steplabel">Ton rôle</p><p class="stepval">${imp?'Imposteur':'Innocent'}</p><p class="mission">${imp?'Ta mission : <b>fais perdre la game</b> à ton équipe, sans te faire démasquer.':'Ta mission : <b>gagne la game</b> et <b>démasque l’imposteur</b>.'}</p>`;
+  }else if(step===1){
+    h=`<p class="steplabel">Ta lane</p><p class="stepval hexv">${LANES[meP.lane]}</p>`;
+  }else if(step===2){
+    h=`<p class="steplabel">Ton champion</p>${meP.champImg?`<img class="champimg" src="${esc(meP.champImg)}" alt="" onerror="this.remove()">`:''}<p class="stepval goldv champname">${esc(meP.champ)}</p><p class="stepsub">${LANES[meP.lane]}</p>`;
+  }else if(!st.quest){
+    h=`<p class="steplabel">Ta quête</p><p class="stepsub" style="margin:10px auto 18px">Choisis la difficulté : une quête secrète au hasard pour ta lane. Choix définitif.</p><div class="lvl"><button data-lvl="1">Facile<small>10 pts</small></button><button data-lvl="2">Moyenne<small>20 pts</small></button><button data-lvl="3">Difficile<small>30 pts</small></button></div>`;
+    next=false;
+  }else{
+    h=`<p class="steplabel">Ta quête secrète · +${st.quest.pts} pts</p><p class="stepq">${esc(st.quest.t)}</p><p class="stepsub">Elle sera révélée à tous après les votes.</p>`;
+    label='Commencer';
+  }
+  $('stepbody').innerHTML=h;
+  $('stepnext').classList.toggle('hide',!next);
+  $('stepnext').textContent=label;
+}
+document.querySelector('.lvl').onclick=e=>{const b=e.target.closest('button[data-lvl]');if(b)act('pickquest',{level:+b.dataset.lvl}).catch(err=>toast(err.message))};
+// Liste des quêtes avec leur état (jugée réussie / ratée / à venir)
+const qStatus=q=>!q.t?'—':q.done===null?'…':q.done?'✓ réussie':'✗ ratée';
+function questList(id,onlyJudged){
+  $(id).innerHTML=st.players.map((p,i)=>{
+    const q=st.quests[p.id];
+    if(onlyJudged&&(!q.t||q.done===null))return '';
+    return `<li class="${p.id===st.me?'mine':''}">${av(i,p.name)}<span class="qline"><span class="pn">${esc(p.name)} ${laneTag(p.lane)} ${q.t?`<span class="qmeta">+${q.pts}</span>`:''}</span><small>${qText(q)}</small></span><span class="tag ${q.done===true?'ok':q.done===false?'ko':''}">${qStatus(q)}</span></li>`;
+  }).join('');
+}
+$('vplayers').onclick=e=>{const b=e.target.closest('button[data-v]');if(b)act('vote',{target:b.dataset.v}).catch(err=>toast(err.message))};
 
+const revKey=()=>`imp-rev-${st.code}-${st.round}`;
+const revSeen=()=>{try{return !!sessionStorage.getItem(revKey())}catch(e){return false}};
+$('irok').onclick=()=>{try{sessionStorage.setItem(revKey(),1)}catch(e){}$('impreveal').classList.add('hide')};
+// Révélation plein écran de l'imposteur, une fois par manche
+function showReveal(label){
+  if(revSeen())return;
+  const p=st.players.find(x=>x.id===st.impostor);
+  const found=st.players.filter(x=>x.id!==st.impostor&&st.votes[x.id]===st.impostor).map(x=>x.name);
+  $('irname').textContent=(p?p.name:'?')+(st.impostor===st.me?' (toi !)':'');
+  $('irfound').textContent=found.length?`Trouvé par ${found.join(', ')}`:'Personne ne l’a trouvé !';
+  $('irok').textContent=label;
+  $('impreveal').classList.remove('hide');
+}
 function render(){
   const P=st.players,isHost=st.host===st.me;
+  if(st.phase!=='quests'&&st.phase!=='reveal')$('impreveal').classList.add('hide');
   const nm=id=>{const p=P.find(x=>x.id===id);return p?p.name:'?'};
+  const playing=st.round>0&&!st.ended;
+  for(const b of document.querySelectorAll('.endser'))b.classList.toggle('hide',!isHost||st.ended||(st.phase==='lobby'&&st.round===0));
+  const mtxt=`manche ${st.round}/${st.total}`;
   if(st.phase==='lobby'){
     show('lobby');
     $('code').textContent=st.code;
     $('count').textContent=`Invocateurs ${P.length}/${st.max}`;
-    let h=P.map((p,i)=>`<li class="${p.online?'':'off'} ${p.id===st.me?'mine':''}">${av(i,p.name)}<span class="pn">${esc(p.name)}</span><span class="tag ${p.id===st.host?'h':''}">${p.id===st.host?'Hôte':''}${p.online?'':' · hors ligne'}</span></li>`).join('');
+    let h=P.map((p,i)=>`<li class="${p.online?'':'off'} ${p.id===st.me?'mine':''}">${av(i,p.name)}<span class="pn">${esc(p.name)}</span><span class="tag ${p.id===st.host?'h':''}">${p.id===st.host?'Hôte':''}${p.online?'':' · hors ligne'}</span><span class="pts">${pts(p.score)}</span></li>`).join('');
     for(let i=P.length;i<st.max;i++)h+=`<li class="empty">En attente d'un invocateur…</li>`;
     $('lplayers').innerHTML=h;
+    for(const b of $('rounds').children){const n=+b.dataset.n;b.classList.toggle('on',n===st.total);b.disabled=!isHost||st.ended||n<st.round}
+    $('seriesinfo').textContent=st.ended?'Série terminée':playing?`Série en cours : ${st.round} manche${st.round>1?'s':''} jouée${st.round>1?'s':''} sur ${st.total}`:'';
     $('start').classList.toggle('hide',!isHost);
-    $('start').disabled=P.length!==st.max;
-    $('start').textContent=P.length===st.max?'Lancer la partie':`Il manque ${st.max-P.length} joueur${st.max-P.length>1?'s':''}`;
+    $('start').disabled=!st.ended&&P.length!==st.max;
+    $('start').textContent=st.ended?'Nouvelle série':P.length===st.max?(playing?`Lancer la manche ${st.round+1}/${st.total}`:'Lancer la partie'):`Il manque ${st.max-P.length} joueur${st.max-P.length>1?'s':''}`;
     $('lerr').textContent=isHost?'':'L’hôte lance la partie quand vous êtes 5.';
+  }else if(st.phase==='roles'&&getStep()<4){
+    show('intro');
+    $('iinfo').textContent=`${st.code} · ${mtxt}`;
+    renderIntro(getStep());
   }else if(st.phase==='roles'){
     show('game');
     if(st.round!==lastRound){$('card').classList.remove('on');lastRound=st.round}
@@ -273,30 +541,113 @@ function render(){
     $('front').className='face front '+(imp?'imp':'inn');
     $('fronticon').setAttribute('href',imp?'#blade':'#shield');
     $('role').textContent=imp?'Imposteur':'Innocent';
-    $('desc').textContent=imp?'Fais-toi passer pour un innocent. Ne te fais pas démasquer.':'Trouve l’imposteur et vote contre lui.';
+    $('desc').textContent=imp?'Fais perdre la game à ton équipe, sans te faire démasquer.':'Gagne la game et démasque l’imposteur.';
+    const meP=P.find(p=>p.id===st.me)||{};
+    $('mylane').textContent=LANES[meP.lane]||'';
+    $('mychamp').textContent=meP.champ||'';
+    $('qpick').classList.toggle('hide',!!st.quest);
+    if(st.quest){
+      $('qtext').textContent=st.quest.t;
+      $('qmeta').innerHTML=`+${st.quest.pts} pts${st.quest.louche?' · <span class="louche">louche : on peut te prendre pour l’imposteur</span>':''} · révélée à tous après les votes`;
+    }else{
+      $('qtext').textContent='Pas encore choisie : choisis sa difficulté sous la carte.';
+      $('qmeta').textContent='';
+    }
+    $('ginfo').textContent=`${st.code} · ${mtxt}`;
+    $('gplayers').innerHTML=P.map((p,i)=>`<li class="${p.online?'':'off'} ${p.id===st.me?'mine':''}">${av(i,p.name)}<span class="qline"><span class="pn">${esc(p.name)}</span><small>${laneLine(p)}</small></span><span class="tag">${p.hasQuest?'quête choisie':'choisit sa quête…'}</span></li>`).join('');
+    $('endgame').classList.toggle('hide',!isHost);
+    $('endgamehelp').textContent=isHost?'Clique quand la game LoL est terminée.':'Quand la game LoL est terminée, l’hôte clique sur « Fin de game ».';
+  }else if(st.phase==='result'||st.phase==='quests'){
+    show('verdictsec');
+    $('card').classList.remove('on');
+    $('vinfo').textContent=`${st.code} · ${mtxt}`;
+    const isRes=st.phase==='result';
+    $('resbox').classList.toggle('hide',!isRes);
+    $('impbox').classList.toggle('hide',isRes);
+    $('qonebox').classList.toggle('hide',isRes);
+    $('qlistbox').classList.toggle('hide',isRes||st.qidx===0);
+    if(isRes){
+      $('vtext').textContent=isHost?'Vous avez gagné ou perdu la game ?':'En attente de l’hôte : il indique si la game est gagnée ou perdue.';
+      $('vbtns').classList.toggle('hide',!isHost);
+    }else{
+      $('qimpname').textContent=nm(st.impostor);
+      const found=P.filter(p=>p.id!==st.impostor&&st.votes[p.id]===st.impostor).map(p=>p.name);
+      $('qimpfound').textContent=found.length?`Trouvé par ${found.join(', ')}`:'Personne ne l’a trouvé !';
+      $('qvotes').innerHTML='Votes : '+P.filter(p=>st.votes[p.id]).map(p=>`${esc(p.name)} → <b>${esc(nm(st.votes[p.id]))}</b>`).join(' · ');
+      showReveal('Voir les quêtes');
+      const id=st.qorder[st.qidx],i=P.findIndex(p=>p.id===id),p=P[i]||{},q=st.quests[id]||{};
+      $('qonen').textContent=`${st.win?'Victoire':'Défaite'} · Quête ${st.qidx+1} / ${st.qorder.length}`;
+      $('qone').innerHTML=`<div class="qwho">${av(i,p.name)}<span class="pn">${esc(p.name)}</span>${laneLine(p)}</div><p class="stepq">${esc(q.t||'')}</p><p class="stepsub">+${q.pts} pts si réussie</p>`;
+      $('qonebtns').classList.toggle('hide',!isHost);
+      $('qback').classList.toggle('hide',!isHost||st.qidx===0);
+      $('qonewait').textContent=isHost?'Discutez-en ensemble, puis valide.':'Discutez-en ensemble : l’hôte valide.';
+      questList('qjudge',true);
+    }
+  }else if(st.phase==='talk'){
+    show('talksec');
+    $('card').classList.remove('on');
+    $('tinfo').textContent=`${st.code} · ${mtxt}`;
+    const id=st.talkOrder[st.talkIdx],i=P.findIndex(p=>p.id===id),p=P[i]||{},mine=id===st.me;
+    $('talkn').textContent=`Tour de parole ${st.talkIdx+1} / ${st.talkOrder.length} · ${st.talkSecs} s chacun`;
+    $('talkwho').innerHTML=`<div class="talkav">${av(i,p.name)}</div><p class="stepval goldv">${mine?'Toi !':esc(p.name)}</p><p class="stepsub">${laneLine(p)}</p>`;
+    $('talkskip').classList.toggle('hide',!mine&&!isHost);
+    $('talkskip').textContent=mine?'J’ai fini de parler':'Passer au suivant';
+    $('talkorder').innerHTML=st.talkOrder.map((tid,k)=>{
+      const j=P.findIndex(x=>x.id===tid),x=P[j]||{};
+      return `<li class="${tid===st.me?'mine':''} ${k<st.talkIdx?'off':''}"><span class="rank">${k+1}</span>${av(j,x.name)}<span class="pn">${esc(x.name)}</span><span class="tag">${k<st.talkIdx?'a parlé':k===st.talkIdx?'parle':''}</span></li>`;
+    }).join('');
+  }else if(st.phase==='vote'){
+    show('votesec');
+    $('card').classList.remove('on');
     const nv=P.filter(p=>p.voted).length;
-    $('ginfo').textContent=`Partie ${st.code} · manche ${st.round} · ${nv}/${P.length} votes`;
-    $('gplayers').innerHTML=P.map((p,i)=>{
+    $('voinfo').textContent=`${st.code} · ${mtxt} · ${nv}/${P.length} votes`;
+    $('vplayers').innerHTML=P.map((p,i)=>{
       const mine=p.id===st.me,picked=st.myVote===p.id;
       const btn=mine?'<span class="tag">toi</span>':`<button class="${picked?'main':''}" data-v="${esc(p.id)}">${picked?'Ton vote':'Voter'}</button>`;
-      return `<li class="${p.online?'':'off'} ${mine?'mine':''}">${av(i,p.name)}<span class="pn">${esc(p.name)}</span><span class="tag">${p.voted?'a voté':''}</span>${btn}</li>`;
+      return `<li class="${p.online?'':'off'} ${mine?'mine':''}">${av(i,p.name)}<span class="qline"><span class="pn">${esc(p.name)}</span><small>${laneLine(p)}</small></span><span class="tag">${p.voted?'a voté':''}</span>${btn}</li>`;
     }).join('');
     $('reveal').classList.toggle('hide',!isHost);
   }else{
+    // 'reveal' = résultat d'une manche ; 'final' = série arrêtée par l'hôte (classement seul)
     show('end');
     $('card').classList.remove('on');
-    $('einfo').textContent=`Partie ${st.code} · manche ${st.round}`;
-    $('impname').textContent=nm(st.impostor);
-    const tally={};for(const t of Object.values(st.votes))tally[t]=(tally[t]||0)+1;
-    const max=Math.max(0,...Object.values(tally)),top=Object.keys(tally).filter(k=>tally[k]===max);
-    const caught=max>0&&top.length===1&&top[0]===st.impostor;
-    const meImp=st.impostor===st.me;
-    $('verdict').className='verdict '+((caught!==meImp)?'win':'lose');
-    $('verdict').textContent=(caught!==meImp?'Victoire · ':'Défaite · ')+(max===0?'personne n’a voté':caught?'imposteur démasqué':top.length>1?'égalité, l’imposteur s’en sort':'l’imposteur s’en sort');
-    $('eplayers').innerHTML=P.map((p,i)=>`<li class="${p.id===st.me?'mine':''}">${av(i,p.name)}<span class="pn">${esc(p.name)}${p.id===st.impostor?' · imposteur':''}</span><span class="tag">${tally[p.id]||0} vote${(tally[p.id]||0)>1?'s':''}${st.votes[p.id]?' · a voté '+esc(nm(st.votes[p.id])):''}</span></li>`).join('');
+    const isRound=st.phase==='reveal';
+    $('einfo').textContent=st.ended?`${st.code} · fin de la série (${st.round} manche${st.round>1?'s':''})`:`${st.code} · ${mtxt}`;
+    $('roundbox').classList.toggle('hide',!isRound);
+    $('votesbox').classList.toggle('hide',!isRound);
+    $('questsbox').classList.toggle('hide',!isRound);
+    if(isRound){
+      $('qplayers').innerHTML=P.map((p,i)=>{
+        const q=st.quests[p.id];
+        return `<li class="${p.id===st.me?'mine':''}">${av(i,p.name)}<span class="qline"><span class="pn">${esc(p.name)} ${q.t?(q.done?'✓':'✗'):''}</span><small>${laneLine(p)}<br>${qText(q)}</small></span><span class="pts">+${st.qgains[p.id]||0}</span></li>`;
+      }).join('');
+      $('impname').textContent=nm(st.impostor);
+      showReveal('Voir les résultats');
+      $('verdict').className='verdict '+(st.win?'win':'lose');
+      $('verdict').textContent=st.win?'Victoire de l’équipe':'Défaite de l’équipe';
+      const gv=st.gains[st.me]||0,gq=st.qgains[st.me]||0;
+      $('mygain').textContent=`+${pts(gv+gq)} pour toi`+(gq?` (dont ${gq} de quête)`:'');
+      $('eplayers').innerHTML=P.map((p,i)=>{
+        const v=st.votes[p.id],ok=v===st.impostor;
+        const what=p.id===st.impostor?'imposteur':!v?'n’a pas voté':`a voté ${esc(nm(v))}${ok?' ✓':''}`;
+        return `<li class="${p.id===st.me?'mine':''}">${av(i,p.name)}<span class="pn">${esc(p.name)}</span><span class="tag">${what}</span><span class="pts">+${st.gains[p.id]||0}</span></li>`;
+      }).join('');
+    }
+    const R=P.map((p,i)=>({...p,i})).sort((a,b)=>b.score-a.score);
+    const rankOf=p=>1+R.filter(x=>x.score>p.score).length; // ex-aequo = même place
+    $('ranking').innerHTML=R.map(p=>`<li class="${p.id===st.me?'mine':''} ${rankOf(p)===1&&p.score>0?'first':''}"><span class="rank">${rankOf(p)}</span>${av(p.i,p.name)}<span class="pn">${esc(p.name)}</span><span class="pts">${pts(p.score)}</span></li>`).join('');
+    // Écran final : gagnant(s) de la soirée
+    $('finalbox').classList.toggle('hide',!st.ended);
+    if(st.ended){
+      const best=R.length?R[0].score:0,top=R.filter(p=>p.score===best);
+      $('champ').textContent=best>0?top.map(p=>p.name).join(' & '):'Personne';
+      $('champpts').textContent=best>0?(top.length>1?`Égalité à ${pts(best)}`:pts(best)):'Aucun point marqué';
+    }
     $('again').classList.toggle('hide',!isHost);
-    $('again').disabled=P.length!==st.max;
+    $('again').disabled=!st.ended&&P.length!==st.max;
+    $('again').textContent=st.ended?'Nouvelle série':`Manche suivante (${st.round+1}/${st.total})`;
     $('waithost').classList.toggle('hide',isHost);
+    $('waithost').textContent=st.ended?'L’hôte peut lancer une nouvelle série.':'L’hôte va lancer la prochaine manche.';
   }
 }
 
