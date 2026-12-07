@@ -421,6 +421,11 @@ function events(req, res, url) {
 
 const STATIC = { '/': 'index.html', '/index.html': 'index.html' };
 
+// Publicité Google AdSense : rien ne s'affiche tant que ADSENSE_CLIENT n'est pas réglé sur Render.
+// ADSENSE_CLIENT = « ca-pub-XXXXXXXXXXXXXXXX », ADSENSE_SLOT = numéro du bloc d'annonce créé dans AdSense.
+const ADSENSE_CLIENT = /^ca-pub-\d+$/.test(process.env.ADSENSE_CLIENT || '') ? process.env.ADSENSE_CLIENT : '';
+const ADSENSE_SLOT = /^\d+$/.test(process.env.ADSENSE_SLOT || '') ? process.env.ADSENSE_SLOT : '';
+
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   if (req.method === 'GET' && url.pathname === '/api/events') return events(req, res, url);
@@ -431,11 +436,17 @@ http.createServer(async (req, res) => {
     const [code, obj] = fn(await readBody(req));
     return send(res, code, obj);
   }
+  // ads.txt : fichier demandé par Google pour autoriser les annonces sur le site.
+  if (req.method === 'GET' && url.pathname === '/ads.txt' && ADSENSE_CLIENT) {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end(`google.com, ${ADSENSE_CLIENT.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
+  }
   const file = STATIC[url.pathname];
   if (req.method === 'GET' && file) {
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
     const p = fs.existsSync(path.join(__dirname, file)) ? path.join(__dirname, file) : path.join(__dirname, 'public', file);
-    return fs.createReadStream(p).pipe(res);
+    const html = fs.readFileSync(p, 'utf8').replace('__ADSENSE_CLIENT__', ADSENSE_CLIENT).replace('__ADSENSE_SLOT__', ADSENSE_SLOT);
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+    return res.end(html);
   }
   send(res, 404, { error: 'Page introuvable.' });
 }).listen(PORT, () => console.log(`Imposteur en ligne sur http://localhost:${PORT}`));

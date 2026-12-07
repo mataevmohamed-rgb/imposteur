@@ -131,6 +131,11 @@ button.loseb{background:linear-gradient(#a3202b,#4a0810);border-color:var(--red)
 .qwho .pn{flex:none;font-weight:700;color:#f0e6d2;font-size:18px}
 .step.qone,.step.talk{min-height:0;padding-top:26px;padding-bottom:26px}
 .qvotes{font-size:14px;color:var(--mute);margin:10px 0 0;line-height:1.6}.qvotes b{color:#f0e6d2}
+.adslot{margin:18px 0 0;min-height:100px;text-align:center}
+.adlabel{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5b5a56;margin:0 0 4px}
+.fine a,.legal a{color:var(--gold)}
+.legal p{margin:0 0 12px;color:var(--ink);font-size:15px}
+.backbtn{display:block;text-align:center;margin:20px 0 0;color:var(--hex);font-weight:600}
 .tag.ok{color:#5ff2a0}.tag.ko{color:#ff6b6b}
 .impreveal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at center,#4a0a12,#010a13 70%);animation:irfade .4s ease}
 .impreveal.hide{display:none}
@@ -161,6 +166,20 @@ button.loseb{background:linear-gradient(#a3202b,#4a0810);border-color:var(--red)
 @media(max-width:420px){.rounds{grid-template-columns:repeat(5,1fr)}}
 .fine{font-size:13px;color:#5b5a56;text-align:center;margin:22px 0 0}
 @media(prefers-reduced-motion:reduce){.inner{transition:none}}
+/* Choix de la langue */
+.langs{display:flex;justify-content:center;gap:6px;margin:0 0 16px}
+.langs-bottom{margin:18px 0 0}
+.langs button{min-height:36px;padding:4px 12px;font-size:14px;letter-spacing:.08em;box-shadow:none;border-width:1px;border-color:var(--gold2);color:var(--mute)}
+.langs button.on{border-color:var(--hex);color:#f0fffd;background:linear-gradient(#0a6a78,#05304a)}
+/* Onglet Réseaux en haut */
+.topbar{position:sticky;top:0;z-index:40;display:flex;justify-content:flex-end;padding:8px 12px;background:linear-gradient(rgba(1,10,19,.95),rgba(1,10,19,.75));border-bottom:1px solid rgba(120,90,40,.5);backdrop-filter:blur(6px)}
+.topbar>button{min-height:40px;padding:6px 16px;font-size:15px;box-shadow:none;border-width:1px}
+.topbar>button[aria-expanded="true"]{border-color:var(--hex);color:#f0fffd}
+.socials{position:absolute;top:calc(100% + 6px);right:12px;width:min(300px,calc(100vw - 24px));padding:8px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--gold2);box-shadow:0 20px 40px -10px #000}
+.socials a{display:flex;align-items:center;gap:12px;padding:10px 12px;color:var(--ink);text-decoration:none;font-weight:600;border:1px solid transparent}
+.socials a:hover,.socials a:focus-visible{border-color:var(--gold2);background:rgba(200,170,110,.08);outline:none}
+.socials svg{width:26px;height:26px;flex:none}
+.socials small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 </style>
 </head>
 <body>
@@ -194,36 +213,50 @@ button.loseb{background:linear-gradient(#a3202b,#4a0810);border-color:var(--red)
     </symbol>
   </defs>
 </svg>
+<!-- Onglet Réseaux -->
+<nav class="topbar">
+  <button id="socbtn" class="ghost" aria-expanded="false" aria-controls="socials" data-t="socials"></button>
+  <div class="socials hide" id="socials"></div>
+</nav>
 <main>
   <!-- Accueil -->
   <section id="home">
+    <div class="langs" aria-label="Langue / Language"></div>
     <svg class="crest" viewBox="0 0 120 120" aria-hidden="true"><use href="#crest"/></svg>
-    <h1>Qui est l'imposteur ?</h1>
-    <p class="sub">5 invocateurs, chacun sur son PC. Le serveur désigne un imposteur au hasard et chacun ne voit que son propre rôle.</p>
+    <h1 data-t="title"></h1>
+    <p class="sub" data-t="sub"></p>
     <div class="box">
-      <label for="name">Nom d'invocateur</label>
-      <input id="name" maxlength="16" autocomplete="off" placeholder="ex. Moha">
-      <button id="create" class="main" style="width:100%;margin-top:16px">Créer une partie</button>
-      <p class="or">ou rejoindre avec un code</p>
+      <label for="name" data-t="nameLabel"></label>
+      <input id="name" maxlength="16" autocomplete="off" data-tp="namePh">
+      <button id="create" class="main" style="width:100%;margin-top:16px" data-t="create"></button>
+      <p class="or" data-t="orJoin"></p>
       <div class="row">
-        <input id="joincode" class="code" maxlength="4" autocomplete="off" placeholder="CODE">
-        <button id="join">Rejoindre</button>
+        <input id="joincode" class="code" maxlength="4" autocomplete="off" data-tp="codePh">
+        <button id="join" data-t="join"></button>
       </div>
       <p class="err" id="err"></p>
     </div>
-    <p class="fine">Jeu de fans, non affilié à Riot Games.</p>
+    <div class="adslot hide"></div>
+    <p class="fine"><span data-t="fine"></span><br><a href="#mentions" data-t="legalLink"></a> · <a href="#confidentialite" data-t="privacyLink"></a></p>
+  </section>
+
+  <!-- Pages légales -->
+  <section id="legal" class="hide">
+    <div class="box legal" id="mentions-box" data-th="legalHtml"></div>
+    <div class="box legal" id="confidentialite-box" data-th="privacyHtml"></div>
+    <a class="backbtn" href="#" data-t="back"></a>
   </section>
 
   <!-- Salon d'attente -->
   <section id="lobby" class="hide">
-    <div class="status"><span class="cz">Salon d'attente</span><span class="sbtns"><button class="ghost endser hide">Fin de série</button><button class="ghost leave">Quitter</button></span></div>
+    <div class="status"><span class="cz" data-t="waitingRoom"></span><span class="sbtns"><button class="ghost endser hide" data-t="endSeries"></button><button class="ghost leave" data-t="leave"></button></span></div>
     <div class="box" style="text-align:center">
-      <label>Code de la partie</label>
+      <label data-t="gameCode"></label>
       <div class="bigcode" id="code"></div>
-      <button id="copy" class="ghost" style="width:100%">Copier le lien d'invitation</button>
+      <button id="copy" class="ghost" style="width:100%" data-t="copyLink"></button>
     </div>
     <div class="box">
-      <h2>Nombre de games</h2>
+      <h2 data-t="nbGames"></h2>
       <div class="rounds" id="rounds"></div>
       <p class="series" id="seriesinfo"></p>
     </div>
@@ -233,66 +266,68 @@ button.loseb{background:linear-gradient(#a3202b,#4a0810);border-color:var(--red)
       <button id="start" class="main" style="width:100%;margin-top:16px"></button>
       <p class="err" id="lerr" style="color:var(--mute);font-weight:400"></p>
     </div>
+    <div class="langs langs-bottom" aria-label="Langue / Language"></div>
+    <div class="adslot hide"></div>
   </section>
 
   <!-- Début de manche : rôle, lane, champion, quête, un écran à la fois -->
   <section id="intro" class="hide">
-    <div class="status"><span id="iinfo"></span><span class="sbtns"><button class="ghost endser hide">Fin de série</button><button class="ghost leave">Quitter</button></span></div>
+    <div class="status"><span id="iinfo"></span><span class="sbtns"><button class="ghost endser hide" data-t="endSeries"></button><button class="ghost leave" data-t="leave"></button></span></div>
     <div class="box step" id="stepbox">
       <p class="stepn" id="stepn"></p>
       <div id="stepbody"></div>
-      <button id="stepnext" class="main" style="width:100%;margin-top:22px">Suivant</button>
+      <button id="stepnext" class="main" style="width:100%;margin-top:22px"></button>
     </div>
   </section>
 
   <!-- Manche en cours -->
   <section id="game" class="hide">
-    <div class="status"><span id="ginfo"></span><span class="sbtns"><button class="ghost endser hide">Fin de série</button><button class="ghost leave">Quitter</button></span></div>
-    <div class="card" id="card" role="button" tabindex="0" aria-label="Retourner ma carte">
+    <div class="status"><span id="ginfo"></span><span class="sbtns"><button class="ghost endser hide" data-t="endSeries"></button><button class="ghost leave" data-t="leave"></button></span></div>
+    <div class="card" id="card" role="button" tabindex="0" data-ta="flipCard">
       <div class="inner">
         <div class="face back">
           <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#crest"/></svg>
-          <p>Clique pour voir ton rôle</p>
-          <small>Clique encore pour le cacher</small>
+          <p data-t="clickToSee"></p>
+          <small data-t="clickToHide"></small>
         </div>
         <div class="face front" id="front">
           <svg viewBox="0 0 120 120" aria-hidden="true"><use id="fronticon" href="#shield"/></svg>
           <p class="role" id="role"></p>
           <p id="desc"></p>
-          <div class="qcard"><span class="qh">Quête secrète</span><span id="qtext"></span><span class="qmeta" id="qmeta"></span></div>
+          <div class="qcard"><span class="qh" data-t="secretQuest"></span><span id="qtext"></span><span class="qmeta" id="qmeta"></span></div>
         </div>
       </div>
     </div>
     <div class="box mygame">
-      <div class="gamerow"><div><span class="qh">Ta lane</span><p class="bigval" id="mylane"></p></div><div><span class="qh">Ton champion</span><p class="bigval" id="mychamp"></p></div></div>
+      <div class="gamerow"><div><span class="qh" data-t="yourLane"></span><p class="bigval" id="mylane"></p></div><div><span class="qh" data-t="yourChamp"></span><p class="bigval" id="mychamp"></p></div></div>
       <div id="qpick">
-        <h2 style="margin-top:16px">Choisis ta quête</h2>
-        <p class="qpickhelp">Une quête secrète au hasard pour ta lane. Choix définitif : elle s’affichera sur ta carte.</p>
-        <div class="lvl"><button data-lvl="1">Facile<small>10 pts</small></button><button data-lvl="2">Moyenne<small>20 pts</small></button><button data-lvl="3">Difficile<small>30 pts</small></button></div>
+        <h2 style="margin-top:16px" data-t="chooseQuest"></h2>
+        <p class="qpickhelp" data-t="qpickHelp"></p>
+        <div class="lvl"><button data-lvl="1"><span data-t="easy"></span><small>10 pts</small></button><button data-lvl="2"><span data-t="medium"></span><small>20 pts</small></button><button data-lvl="3"><span data-t="hard"></span><small>30 pts</small></button></div>
       </div>
     </div>
     <div class="box">
-      <h2>La game est en cours</h2>
+      <h2 data-t="gameOn"></h2>
       <ul class="players" id="gplayers"></ul>
-      <button id="endgame" class="main hide" style="width:100%;margin-top:16px">Fin de game</button>
+      <button id="endgame" class="main hide" style="width:100%;margin-top:16px" data-t="endGame"></button>
       <p class="tag" id="endgamehelp" style="text-align:center;margin:12px 0 0"></p>
     </div>
   </section>
 
-  <!-- Après la game : victoire/défaite, puis les quêtes une par une -->
+  <!-- Après la game : victoire/défaite, puis (après les votes) les quêtes une par une -->
   <section id="verdictsec" class="hide">
-    <div class="status"><span id="vinfo"></span><span class="sbtns"><button class="ghost endser hide">Fin de série</button><button class="ghost leave">Quitter</button></span></div>
+    <div class="status"><span id="vinfo"></span><span class="sbtns"><button class="ghost endser hide" data-t="endSeries"></button><button class="ghost leave" data-t="leave"></button></span></div>
     <div class="box" id="resbox" style="text-align:center">
-      <h2>Fin de la game</h2>
+      <h2 data-t="gameOver"></h2>
       <p id="vtext" style="margin:0 0 14px;color:var(--mute)"></p>
       <div class="vbtn" id="vbtns">
-        <button class="winb" data-win="1">Victoire</button>
-        <button class="loseb" data-win="0">Défaite</button>
+        <button class="winb" data-win="1" data-t="win"></button>
+        <button class="loseb" data-win="0" data-t="lose"></button>
       </div>
     </div>
     <div class="box result" id="impbox">
       <svg class="crest" viewBox="0 0 120 120" aria-hidden="true" style="width:70px;filter:drop-shadow(0 0 18px rgba(224,65,76,.7))"><use href="#blade"/></svg>
-      <p class="sub" style="margin:0">L'imposteur était</p>
+      <p class="sub" style="margin:0" data-t="impWas"></p>
       <p class="big" id="qimpname"></p>
       <p class="tag" id="qimpfound" style="margin:6px 0 0"></p>
       <p class="qvotes" id="qvotes"></p>
@@ -300,100 +335,404 @@ button.loseb{background:linear-gradient(#a3202b,#4a0810);border-color:var(--red)
     <div class="box step qone" id="qonebox">
       <p class="stepn" id="qonen"></p>
       <div id="qone"></div>
-      <div class="vbtn" id="qonebtns"><button class="winb" data-q="1">✓ Réussie</button><button class="loseb" data-q="0">✗ Ratée</button></div>
-      <button id="qback" class="ghost hide" style="margin-top:12px">← Corriger la précédente</button>
+      <div class="vbtn" id="qonebtns"><button class="winb" data-q="1" data-t="success"></button><button class="loseb" data-q="0" data-t="fail"></button></div>
+      <button id="qback" class="ghost hide" style="margin-top:12px" data-t="fixPrev"></button>
       <p class="tag" id="qonewait" style="margin:14px 0 0"></p>
     </div>
-    <div class="box qdecl" id="qlistbox"><h2>Quêtes jugées</h2><ul class="players" id="qjudge"></ul></div>
+    <div class="box qdecl" id="qlistbox"><h2 data-t="judgedQuests"></h2><ul class="players" id="qjudge"></ul></div>
   </section>
 
   <!-- Tours de parole : 1 minute chacun -->
   <section id="talksec" class="hide">
-    <div class="status"><span id="tinfo"></span><span class="sbtns"><button class="ghost endser hide">Fin de série</button><button class="ghost leave">Quitter</button></span></div>
+    <div class="status"><span id="tinfo"></span><span class="sbtns"><button class="ghost endser hide" data-t="endSeries"></button><button class="ghost leave" data-t="leave"></button></span></div>
     <div class="box step talk">
       <p class="stepn" id="talkn"></p>
-      <p class="steplabel">C’est au tour de</p>
+      <p class="steplabel" data-t="turnOf"></p>
       <div id="talkwho"></div>
       <p class="talktime" id="talktime"></p>
       <div class="talkbar"><span id="talkbar"></span></div>
       <button id="talkskip" class="main hide" style="width:100%;margin-top:18px"></button>
     </div>
-    <div class="box"><h2>Ordre de parole</h2><ul class="players" id="talkorder"></ul></div>
+    <div class="box"><h2 data-t="talkOrder"></h2><ul class="players" id="talkorder"></ul></div>
   </section>
 
   <!-- Vote -->
   <section id="votesec" class="hide">
-    <div class="status"><span id="voinfo"></span><span class="sbtns"><button class="ghost endser hide">Fin de série</button><button class="ghost leave">Quitter</button></span></div>
+    <div class="status"><span id="voinfo"></span><span class="sbtns"><button class="ghost endser hide" data-t="endSeries"></button><button class="ghost leave" data-t="leave"></button></span></div>
     <div class="box">
-      <h2>Votez contre le suspect</h2>
+      <h2 data-t="voteTitle"></h2>
       <ul class="players" id="vplayers"></ul>
-      <button id="reveal" class="ghost hide" style="width:100%;margin-top:16px">Arrêter les votes sans attendre</button>
+      <button id="reveal" class="ghost hide" style="width:100%;margin-top:16px" data-t="stopVotes"></button>
     </div>
   </section>
 
   <!-- Résultat -->
   <section id="end" class="hide">
-    <div class="status"><span id="einfo"></span><span class="sbtns"><button class="ghost endser hide">Fin de série</button><button class="ghost leave">Quitter</button></span></div>
+    <div class="status"><span id="einfo"></span><span class="sbtns"><button class="ghost endser hide" data-t="endSeries"></button><button class="ghost leave" data-t="leave"></button></span></div>
     <div class="box result hide" id="finalbox">
       <svg class="crest" viewBox="0 0 120 120" aria-hidden="true" style="width:90px"><use href="#crest"/></svg>
-      <p class="sub" style="margin:0">Fin de la série · gagnant de la soirée</p>
+      <p class="sub" style="margin:0" data-t="seriesEnd"></p>
       <p class="champ" id="champ"></p>
       <p class="series" id="champpts"></p>
     </div>
     <div class="box result" id="roundbox">
       <svg class="crest" viewBox="0 0 120 120" aria-hidden="true" style="width:90px;filter:drop-shadow(0 0 18px rgba(224,65,76,.7))"><use href="#blade"/></svg>
-      <p class="sub" style="margin:0">L'imposteur était</p>
+      <p class="sub" style="margin:0" data-t="impWas"></p>
       <p class="big" id="impname"></p>
       <p class="verdict" id="verdict"></p>
       <p class="gain" id="mygain"></p>
     </div>
     <div class="box" id="votesbox">
-      <h2>Les votes de la manche</h2>
+      <h2 data-t="roundVotes"></h2>
       <ul class="players" id="eplayers"></ul>
     </div>
     <div class="box" id="questsbox">
-      <h2>Les quêtes de la manche</h2>
+      <h2 data-t="roundQuests"></h2>
       <ul class="players" id="qplayers"></ul>
     </div>
     <div class="box">
-      <h2>Classement</h2>
+      <h2 data-t="ranking"></h2>
       <ul class="players" id="ranking"></ul>
-      <button id="again" class="main" style="width:100%;margin-top:16px">Nouvelle manche</button>
+      <button id="again" class="main" style="width:100%;margin-top:16px"></button>
       <p class="tag" id="waithost" style="text-align:center;margin:12px 0 0"></p>
     </div>
+    <div class="adslot hide"></div>
   </section>
 </main>
 <div class="toast" id="toast" style="opacity:0"></div>
 <!-- Révélation de l'imposteur, plein écran -->
-<div class="impreveal hide" id="impreveal" role="dialog" aria-label="L'imposteur était">
+<div class="impreveal hide" id="impreveal" role="dialog" data-ta="impWas">
   <div class="irin">
     <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#blade"/></svg>
-    <p class="irlabel">L'imposteur était</p>
+    <p class="irlabel" data-t="impWas"></p>
     <p class="irname" id="irname"></p>
     <p class="irfound" id="irfound"></p>
-    <button id="irok" class="main">Voir les quêtes</button>
+    <button id="irok" class="main"></button>
   </div>
 </div>
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ───────── Langues : fr, en, es, pt. Chaque joueur choisit la sienne (gardée dans son navigateur). ─────────
+const s=(n,one,many)=>n>1?many:one; // pluriel simple
+const I18N={
+fr:{
+  title:'Qui est l’imposteur ?',
+  sub:'5 invocateurs, chacun sur son PC. Le serveur désigne un imposteur au hasard et chacun ne voit que son propre rôle.',
+  nameLabel:'Nom d’invocateur',namePh:'ex. Moha',create:'Créer une partie',orJoin:'ou rejoindre avec un code',codePh:'CODE',join:'Rejoindre',
+  fine:'Jeu de fans, non affilié à Riot Games.',legalLink:'Mentions légales',privacyLink:'Confidentialité',back:'← Retour au jeu',
+  waitingRoom:'Salon d’attente',endSeries:'Fin de série',sure:'Sûr ? Re-clique',leave:'Quitter',gameCode:'Code de la partie',copyLink:'Copier le lien d’invitation',linkCopied:'Lien copié',nbGames:'Nombre de games',
+  next:'Suivant',start:'Commencer',flipCard:'Retourner ma carte',clickToSee:'Clique pour voir ton rôle',clickToHide:'Clique encore pour le cacher',secretQuest:'Quête secrète',
+  yourLane:'Ta lane',yourChamp:'Ton champion',yourRole:'Ton rôle',yourQuest:'Ta quête',chooseQuest:'Choisis ta quête',
+  qpickHelp:'Une quête secrète au hasard pour ta lane. Choix définitif : elle s’affichera sur ta carte.',
+  chooseDiff:'Choisis la difficulté : une quête secrète au hasard pour ta lane. Choix définitif.',
+  easy:'Facile',medium:'Moyenne',hard:'Difficile',
+  gameOn:'La game est en cours',endGame:'Fin de game',gameOver:'Fin de la game',win:'Victoire',lose:'Défaite',
+  impWas:'L’imposteur était',success:'✓ Réussie',fail:'✗ Ratée',fixPrev:'← Corriger la précédente',judgedQuests:'Quêtes jugées',
+  turnOf:'C’est au tour de',talkOrder:'Ordre de parole',voteTitle:'Votez contre le suspect',stopVotes:'Arrêter les votes sans attendre',
+  seriesEnd:'Fin de la série · gagnant de la soirée',roundVotes:'Les votes de la manche',roundQuests:'Les quêtes de la manche',ranking:'Classement',ad:'Publicité',
+  errNoGame:'Partie introuvable ou terminée.',errName:'Entre ton nom d’invocateur.',errCode:'Le code fait 4 lettres.',netErr:'Erreur réseau.',err:'Erreur.',
+  noQuest:'Pas de quête choisie',step:n=>`Étape ${n} / 4`,roleImp:'Imposteur',roleInn:'Innocent',
+  missionImp:'Ta mission : <b>fais perdre la game</b> à ton équipe, sans te faire démasquer.',missionInn:'Ta mission : <b>gagne la game</b> et <b>démasque l’imposteur</b>.',
+  descImp:'Fais perdre la game à ton équipe, sans te faire démasquer.',descInn:'Gagne la game et démasque l’imposteur.',
+  yourSecretQuest:p=>`Ta quête secrète · +${p} pts`,revealedAfter:'Elle sera révélée à tous après les votes.',
+  qmeta:p=>`+${p} pts · révélée à tous après les votes`,qNotChosen:'Pas encore choisie : choisis sa difficulté sous la carte.',
+  questChosen:'quête choisie',choosingQuest:'choisit sa quête…',
+  qDone:'✓ réussie',qFail:'✗ ratée',you:' (toi !)',foundBy:n=>`Trouvé par ${n}`,nobodyFound:'Personne ne l’a trouvé !',
+  round:(r,t)=>`manche ${r}/${t}`,players:(n,m)=>`Invocateurs ${n}/${m}`,host:'Hôte',offline:' · hors ligne',waitingPlayer:'En attente d’un invocateur…',
+  seriesOver:'Série terminée',seriesOn:(r,t)=>`Série en cours : ${r} ${s(r,'manche jouée','manches jouées')} sur ${t}`,
+  newSeries:'Nouvelle série',startRound:(r,t)=>`Lancer la manche ${r}/${t}`,startGame:'Lancer la partie',missing:n=>`Il manque ${n} ${s(n,'joueur','joueurs')}`,
+  hostStarts:'L’hôte lance la partie quand vous êtes 5.',
+  endHelpHost:'Clique quand la game LoL est terminée.',endHelp:'Quand la game LoL est terminée, l’hôte clique sur « Fin de game ».',
+  resHost:'Vous avez gagné ou perdu la game ?',resWait:'En attente de l’hôte : il indique si la game est gagnée ou perdue.',
+  votesLbl:'Votes : ',seeQuests:'Voir les quêtes',seeResults:'Voir les résultats',questN:(i,n)=>`Quête ${i} / ${n}`,ptsIfDone:p=>`+${p} pts si réussie`,
+  discussHost:'Discutez-en ensemble, puis valide.',discuss:'Discutez-en ensemble : l’hôte valide.',
+  talkN:(i,n,x)=>`Tour de parole ${i} / ${n} · ${x} s chacun`,youExcl:'Toi !',doneTalking:'J’ai fini de parler',nextSpeaker:'Passer au suivant',spoke:'a parlé',speaking:'parle',
+  votesCount:(n,m)=>`${n}/${m} votes`,youTag:'toi',yourVote:'Ton vote',vote:'Voter',voted:'a voté',
+  seriesEndInfo:r=>`fin de la série (${r} ${s(r,'manche','manches')})`,teamWin:'Victoire de l’équipe',teamLose:'Défaite de l’équipe',
+  myGain:(g,q)=>`+${g} pts pour toi`+(q?` (dont ${q} de quête)`:''),impTag:'imposteur',noVote:'n’a pas voté',votedFor:n=>`a voté ${n}`,
+  nobody:'Personne',tie:p=>`Égalité à ${p}`,noPoints:'Aucun point marqué',nextRound:(r,t)=>`Manche suivante (${r}/${t})`,
+  hostNewSeries:'L’hôte peut lancer une nouvelle série.',hostNextRound:'L’hôte va lancer la prochaine manche.',
+  legalHtml:`<h2>Mentions légales</h2>
+<p><b>Éditeur :</b> ce site est un projet personnel et gratuit, édité par un particulier à titre non professionnel. Conformément à la loi, son identité a été communiquée à l’hébergeur.</p>
+<p><b>Hébergeur :</b> Render Services, Inc., San Francisco, Californie, États-Unis (<a href="https://render.com" rel="noopener">render.com</a>).</p>
+<p><b>Propriété intellectuelle :</b> jeu de fans, non affilié à Riot Games et non approuvé par Riot Games. League of Legends, les noms et les images des champions appartiennent à Riot Games, Inc. Les images des champions sont chargées depuis les serveurs de Riot (Data Dragon).</p>`,
+  privacyHtml:`<h2>Confidentialité</h2>
+<p><b>Pas de compte, pas d’e-mail.</b> Le site ne demande qu’un pseudo. Il est gardé dans ton navigateur pour le prochain passage, et sur le serveur seulement le temps de la partie : les parties sont effacées quand tous les joueurs sont partis.</p>
+<p><b>Services extérieurs :</b> pour afficher la page, ton navigateur contacte Google Fonts (polices) et Riot Games (images des champions), qui reçoivent ton adresse IP. L’hébergeur Render garde des journaux techniques.</p>
+<p><b>Publicité :</b> le site peut afficher des annonces Google AdSense. Google et ses partenaires peuvent utiliser des cookies pour afficher des annonces, personnalisées ou non selon ton choix. Ton consentement est demandé à ta première visite, et tu peux le changer à tout moment. Plus d’infos : <a href="https://policies.google.com/technologies/ads?hl=fr" rel="noopener">comment Google utilise les cookies publicitaires</a>.</p>
+<p><b>Tes droits :</b> le site ne garde aucune donnée sur toi une fois la partie finie. Pour toute question, tu peux saisir la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
+<p class="tag">Mis à jour en décembre 2026.</p>`
+},
+en:{
+  title:'Who’s the impostor?',
+  sub:'5 summoners, each on their own PC. The server secretly picks one impostor and everyone only sees their own role.',
+  nameLabel:'Summoner name',namePh:'e.g. Moha',create:'Create a game',orJoin:'or join with a code',codePh:'CODE',join:'Join',
+  fine:'Fan game, not affiliated with Riot Games.',legalLink:'Legal notice',privacyLink:'Privacy',back:'← Back to the game',
+  waitingRoom:'Waiting room',endSeries:'End series',sure:'Sure? Click again',leave:'Leave',gameCode:'Game code',copyLink:'Copy invite link',linkCopied:'Link copied',nbGames:'Number of games',
+  next:'Next',start:'Start',flipCard:'Flip my card',clickToSee:'Click to see your role',clickToHide:'Click again to hide it',secretQuest:'Secret quest',
+  yourLane:'Your lane',yourChamp:'Your champion',yourRole:'Your role',yourQuest:'Your quest',chooseQuest:'Pick your quest',
+  qpickHelp:'A random secret quest for your lane. Final choice: it will show on your card.',
+  chooseDiff:'Pick a difficulty: you get a random secret quest for your lane. Final choice.',
+  easy:'Easy',medium:'Medium',hard:'Hard',
+  gameOn:'The game is in progress',endGame:'Game over',gameOver:'End of the game',win:'Victory',lose:'Defeat',
+  impWas:'The impostor was',success:'✓ Done',fail:'✗ Failed',fixPrev:'← Fix the previous one',judgedQuests:'Judged quests',
+  turnOf:'Now speaking',talkOrder:'Speaking order',voteTitle:'Vote for the suspect',stopVotes:'Stop the vote now',
+  seriesEnd:'End of the series · tonight’s winner',roundVotes:'This round’s votes',roundQuests:'This round’s quests',ranking:'Leaderboard',ad:'Advertisement',
+  errNoGame:'Game not found or over.',errName:'Enter your summoner name.',errCode:'The code is 4 letters.',netErr:'Network error.',err:'Error.',
+  noQuest:'No quest picked',step:n=>`Step ${n} / 4`,roleImp:'Impostor',roleInn:'Innocent',
+  missionImp:'Your mission: <b>make your team lose the game</b> without getting caught.',missionInn:'Your mission: <b>win the game</b> and <b>unmask the impostor</b>.',
+  descImp:'Make your team lose the game without getting caught.',descInn:'Win the game and unmask the impostor.',
+  yourSecretQuest:p=>`Your secret quest · +${p} pts`,revealedAfter:'It will be revealed to everyone after the vote.',
+  qmeta:p=>`+${p} pts · revealed to everyone after the vote`,qNotChosen:'Not picked yet: choose its difficulty below the card.',
+  questChosen:'quest picked',choosingQuest:'picking a quest…',
+  qDone:'✓ done',qFail:'✗ failed',you:' (you!)',foundBy:n=>`Found by ${n}`,nobodyFound:'Nobody found them!',
+  round:(r,t)=>`round ${r}/${t}`,players:(n,m)=>`Summoners ${n}/${m}`,host:'Host',offline:' · offline',waitingPlayer:'Waiting for a summoner…',
+  seriesOver:'Series over',seriesOn:(r,t)=>`Series in progress: ${r} of ${t} ${s(t,'round','rounds')} played`,
+  newSeries:'New series',startRound:(r,t)=>`Start round ${r}/${t}`,startGame:'Start the game',missing:n=>`${n} ${s(n,'player','players')} missing`,
+  hostStarts:'The host starts the game when there are 5 of you.',
+  endHelpHost:'Click when the LoL game is over.',endHelp:'When the LoL game is over, the host clicks “Game over”.',
+  resHost:'Did you win or lose the game?',resWait:'Waiting for the host to say if the game was won or lost.',
+  votesLbl:'Votes: ',seeQuests:'See the quests',seeResults:'See the results',questN:(i,n)=>`Quest ${i} / ${n}`,ptsIfDone:p=>`+${p} pts if done`,
+  discussHost:'Talk it over together, then decide.',discuss:'Talk it over together: the host decides.',
+  talkN:(i,n,x)=>`Speaking turn ${i} / ${n} · ${x} s each`,youExcl:'You!',doneTalking:'I’m done talking',nextSpeaker:'Next speaker',spoke:'spoke',speaking:'speaking',
+  votesCount:(n,m)=>`${n}/${m} votes`,youTag:'you',yourVote:'Your vote',vote:'Vote',voted:'voted',
+  seriesEndInfo:r=>`end of the series (${r} ${s(r,'round','rounds')})`,teamWin:'Team victory',teamLose:'Team defeat',
+  myGain:(g,q)=>`+${g} pts for you`+(q?` (${q} from your quest)`:''),impTag:'impostor',noVote:'didn’t vote',votedFor:n=>`voted ${n}`,
+  nobody:'Nobody',tie:p=>`Tied at ${p}`,noPoints:'No points scored',nextRound:(r,t)=>`Next round (${r}/${t})`,
+  hostNewSeries:'The host can start a new series.',hostNextRound:'The host will start the next round.',
+  legalHtml:`<h2>Legal notice</h2>
+<p><b>Publisher:</b> this website is a free personal project published by a private individual, not as a business. As required by French law, their identity has been given to the hosting provider.</p>
+<p><b>Hosting:</b> Render Services, Inc., San Francisco, California, USA (<a href="https://render.com" rel="noopener">render.com</a>).</p>
+<p><b>Intellectual property:</b> fan game, not affiliated with or endorsed by Riot Games. League of Legends and the champions’ names and images belong to Riot Games, Inc. Champion images are loaded from Riot’s servers (Data Dragon).</p>`,
+  privacyHtml:`<h2>Privacy</h2>
+<p><b>No account, no email.</b> The site only asks for a nickname. It is kept in your browser for next time, and on the server only while the game lasts: games are deleted once every player has left.</p>
+<p><b>Third-party services:</b> to show the page, your browser contacts Google Fonts (fonts) and Riot Games (champion images), which receive your IP address. The host, Render, keeps technical logs.</p>
+<p><b>Advertising:</b> the site may show Google AdSense ads. Google and its partners may use cookies to show ads, personalised or not depending on your choice. Your consent is asked on your first visit and you can change it at any time. More info: <a href="https://policies.google.com/technologies/ads?hl=en" rel="noopener">how Google uses advertising cookies</a>.</p>
+<p><b>Your rights:</b> the site keeps no data about you once the game is over. For any question you can contact the French data protection authority, the CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
+<p class="tag">Last updated December 2026.</p>`
+},
+es:{
+  title:'¿Quién es el impostor?',
+  sub:'5 invocadores, cada uno en su PC. El servidor elige un impostor al azar y cada uno solo ve su propio rol.',
+  nameLabel:'Nombre de invocador',namePh:'ej. Moha',create:'Crear una partida',orJoin:'o unirse con un código',codePh:'CÓDIGO',join:'Unirse',
+  fine:'Juego de fans, no afiliado a Riot Games.',legalLink:'Aviso legal',privacyLink:'Privacidad',back:'← Volver al juego',
+  waitingRoom:'Sala de espera',endSeries:'Terminar serie',sure:'¿Seguro? Pulsa otra vez',leave:'Salir',gameCode:'Código de la partida',copyLink:'Copiar enlace de invitación',linkCopied:'Enlace copiado',nbGames:'Número de partidas',
+  next:'Siguiente',start:'Empezar',flipCard:'Dar la vuelta a mi carta',clickToSee:'Pulsa para ver tu rol',clickToHide:'Pulsa otra vez para ocultarlo',secretQuest:'Misión secreta',
+  yourLane:'Tu línea',yourChamp:'Tu campeón',yourRole:'Tu rol',yourQuest:'Tu misión',chooseQuest:'Elige tu misión',
+  qpickHelp:'Una misión secreta al azar para tu línea. Elección definitiva: aparecerá en tu carta.',
+  chooseDiff:'Elige la dificultad: recibirás una misión secreta al azar para tu línea. Elección definitiva.',
+  easy:'Fácil',medium:'Media',hard:'Difícil',
+  gameOn:'La partida está en curso',endGame:'Fin de la partida',gameOver:'Fin de la partida',win:'Victoria',lose:'Derrota',
+  impWas:'El impostor era',success:'✓ Cumplida',fail:'✗ Fallida',fixPrev:'← Corregir la anterior',judgedQuests:'Misiones juzgadas',
+  turnOf:'Le toca hablar a',talkOrder:'Orden de palabra',voteTitle:'Votad contra el sospechoso',stopVotes:'Cerrar la votación ya',
+  seriesEnd:'Fin de la serie · ganador de la noche',roundVotes:'Los votos de la ronda',roundQuests:'Las misiones de la ronda',ranking:'Clasificación',ad:'Publicidad',
+  errNoGame:'Partida no encontrada o terminada.',errName:'Escribe tu nombre de invocador.',errCode:'El código tiene 4 letras.',netErr:'Error de red.',err:'Error.',
+  noQuest:'Sin misión elegida',step:n=>`Paso ${n} / 4`,roleImp:'Impostor',roleInn:'Inocente',
+  missionImp:'Tu misión: <b>haz perder la partida</b> a tu equipo sin que te descubran.',missionInn:'Tu misión: <b>gana la partida</b> y <b>desenmascara al impostor</b>.',
+  descImp:'Haz perder la partida a tu equipo sin que te descubran.',descInn:'Gana la partida y desenmascara al impostor.',
+  yourSecretQuest:p=>`Tu misión secreta · +${p} pts`,revealedAfter:'Se revelará a todos después de la votación.',
+  qmeta:p=>`+${p} pts · se revela a todos después de la votación`,qNotChosen:'Aún sin elegir: elige su dificultad debajo de la carta.',
+  questChosen:'misión elegida',choosingQuest:'elige su misión…',
+  qDone:'✓ cumplida',qFail:'✗ fallida',you:' (¡tú!)',foundBy:n=>`Descubierto por ${n}`,nobodyFound:'¡Nadie lo descubrió!',
+  round:(r,t)=>`ronda ${r}/${t}`,players:(n,m)=>`Invocadores ${n}/${m}`,host:'Anfitrión',offline:' · desconectado',waitingPlayer:'Esperando a un invocador…',
+  seriesOver:'Serie terminada',seriesOn:(r,t)=>`Serie en curso: ${r} de ${t} ${s(t,'ronda jugada','rondas jugadas')}`,
+  newSeries:'Nueva serie',startRound:(r,t)=>`Empezar la ronda ${r}/${t}`,startGame:'Empezar la partida',missing:n=>`${s(n,'Falta','Faltan')} ${n} ${s(n,'jugador','jugadores')}`,
+  hostStarts:'El anfitrión empieza la partida cuando seáis 5.',
+  endHelpHost:'Pulsa cuando termine la partida de LoL.',endHelp:'Cuando termine la partida de LoL, el anfitrión pulsa «Fin de la partida».',
+  resHost:'¿Habéis ganado o perdido la partida?',resWait:'Esperando al anfitrión: indicará si la partida se ganó o se perdió.',
+  votesLbl:'Votos: ',seeQuests:'Ver las misiones',seeResults:'Ver los resultados',questN:(i,n)=>`Misión ${i} / ${n}`,ptsIfDone:p=>`+${p} pts si se cumple`,
+  discussHost:'Habladlo entre todos y luego decide.',discuss:'Habladlo entre todos: decide el anfitrión.',
+  talkN:(i,n,x)=>`Turno de palabra ${i} / ${n} · ${x} s cada uno`,youExcl:'¡Tú!',doneTalking:'He terminado de hablar',nextSpeaker:'Pasar al siguiente',spoke:'ha hablado',speaking:'habla',
+  votesCount:(n,m)=>`${n}/${m} votos`,youTag:'tú',yourVote:'Tu voto',vote:'Votar',voted:'ha votado',
+  seriesEndInfo:r=>`fin de la serie (${r} ${s(r,'ronda','rondas')})`,teamWin:'Victoria del equipo',teamLose:'Derrota del equipo',
+  myGain:(g,q)=>`+${g} pts para ti`+(q?` (${q} de la misión)`:''),impTag:'impostor',noVote:'no ha votado',votedFor:n=>`votó a ${n}`,
+  nobody:'Nadie',tie:p=>`Empate a ${p}`,noPoints:'Ningún punto',nextRound:(r,t)=>`Siguiente ronda (${r}/${t})`,
+  hostNewSeries:'El anfitrión puede empezar una nueva serie.',hostNextRound:'El anfitrión va a empezar la siguiente ronda.',
+  legalHtml:`<h2>Aviso legal</h2>
+<p><b>Editor:</b> este sitio es un proyecto personal y gratuito, editado por un particular sin fines profesionales. Conforme a la ley francesa, su identidad se ha comunicado al proveedor de alojamiento.</p>
+<p><b>Alojamiento:</b> Render Services, Inc., San Francisco, California, Estados Unidos (<a href="https://render.com" rel="noopener">render.com</a>).</p>
+<p><b>Propiedad intelectual:</b> juego de fans, no afiliado a Riot Games ni respaldado por Riot Games. League of Legends y los nombres e imágenes de los campeones pertenecen a Riot Games, Inc. Las imágenes de los campeones se cargan desde los servidores de Riot (Data Dragon).</p>`,
+  privacyHtml:`<h2>Privacidad</h2>
+<p><b>Sin cuenta ni correo.</b> El sitio solo pide un apodo. Se guarda en tu navegador para la próxima vez, y en el servidor solo mientras dura la partida: las partidas se borran cuando todos los jugadores se han ido.</p>
+<p><b>Servicios externos:</b> para mostrar la página, tu navegador contacta con Google Fonts (tipografías) y Riot Games (imágenes de campeones), que reciben tu dirección IP. El alojamiento, Render, guarda registros técnicos.</p>
+<p><b>Publicidad:</b> el sitio puede mostrar anuncios de Google AdSense. Google y sus socios pueden usar cookies para mostrar anuncios, personalizados o no según lo que elijas. Se te pide el consentimiento en tu primera visita y puedes cambiarlo en cualquier momento. Más información: <a href="https://policies.google.com/technologies/ads?hl=es" rel="noopener">cómo usa Google las cookies publicitarias</a>.</p>
+<p><b>Tus derechos:</b> el sitio no guarda ningún dato sobre ti una vez terminada la partida. Para cualquier consulta puedes dirigirte a la autoridad francesa de protección de datos, la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
+<p class="tag">Actualizado en diciembre de 2026.</p>`
+},
+pt:{
+  title:'Quem é o impostor?',
+  sub:'5 invocadores, cada um no seu PC. O servidor escolhe um impostor ao acaso e cada um só vê o seu próprio papel.',
+  nameLabel:'Nome de invocador',namePh:'ex. Moha',create:'Criar uma partida',orJoin:'ou entrar com um código',codePh:'CÓDIGO',join:'Entrar',
+  fine:'Jogo de fãs, sem ligação à Riot Games.',legalLink:'Aviso legal',privacyLink:'Privacidade',back:'← Voltar ao jogo',
+  waitingRoom:'Sala de espera',endSeries:'Terminar série',sure:'Tens a certeza? Clica outra vez',leave:'Sair',gameCode:'Código da partida',copyLink:'Copiar link de convite',linkCopied:'Link copiado',nbGames:'Número de jogos',
+  next:'Seguinte',start:'Começar',flipCard:'Virar a minha carta',clickToSee:'Clica para ver o teu papel',clickToHide:'Clica outra vez para esconder',secretQuest:'Missão secreta',
+  yourLane:'A tua lane',yourChamp:'O teu campeão',yourRole:'O teu papel',yourQuest:'A tua missão',chooseQuest:'Escolhe a tua missão',
+  qpickHelp:'Uma missão secreta ao acaso para a tua lane. Escolha definitiva: vai aparecer na tua carta.',
+  chooseDiff:'Escolhe a dificuldade: recebes uma missão secreta ao acaso para a tua lane. Escolha definitiva.',
+  easy:'Fácil',medium:'Média',hard:'Difícil',
+  gameOn:'O jogo está a decorrer',endGame:'Fim do jogo',gameOver:'Fim do jogo',win:'Vitória',lose:'Derrota',
+  impWas:'O impostor era',success:'✓ Cumprida',fail:'✗ Falhada',fixPrev:'← Corrigir a anterior',judgedQuests:'Missões avaliadas',
+  turnOf:'É a vez de',talkOrder:'Ordem para falar',voteTitle:'Votem no suspeito',stopVotes:'Fechar a votação já',
+  seriesEnd:'Fim da série · vencedor da noite',roundVotes:'Os votos da ronda',roundQuests:'As missões da ronda',ranking:'Classificação',ad:'Publicidade',
+  errNoGame:'Partida não encontrada ou terminada.',errName:'Escreve o teu nome de invocador.',errCode:'O código tem 4 letras.',netErr:'Erro de rede.',err:'Erro.',
+  noQuest:'Sem missão escolhida',step:n=>`Passo ${n} / 4`,roleImp:'Impostor',roleInn:'Inocente',
+  missionImp:'A tua missão: <b>faz a tua equipa perder o jogo</b> sem seres descoberto.',missionInn:'A tua missão: <b>ganha o jogo</b> e <b>desmascara o impostor</b>.',
+  descImp:'Faz a tua equipa perder o jogo sem seres descoberto.',descInn:'Ganha o jogo e desmascara o impostor.',
+  yourSecretQuest:p=>`A tua missão secreta · +${p} pts`,revealedAfter:'Será revelada a todos depois da votação.',
+  qmeta:p=>`+${p} pts · revelada a todos depois da votação`,qNotChosen:'Ainda não escolhida: escolhe a dificuldade por baixo da carta.',
+  questChosen:'missão escolhida',choosingQuest:'a escolher a missão…',
+  qDone:'✓ cumprida',qFail:'✗ falhada',you:' (tu!)',foundBy:n=>`Descoberto por ${n}`,nobodyFound:'Ninguém o descobriu!',
+  round:(r,t)=>`ronda ${r}/${t}`,players:(n,m)=>`Invocadores ${n}/${m}`,host:'Anfitrião',offline:' · offline',waitingPlayer:'À espera de um invocador…',
+  seriesOver:'Série terminada',seriesOn:(r,t)=>`Série a decorrer: ${r} de ${t} ${s(t,'ronda jogada','rondas jogadas')}`,
+  newSeries:'Nova série',startRound:(r,t)=>`Começar a ronda ${r}/${t}`,startGame:'Começar a partida',missing:n=>`${s(n,'Falta','Faltam')} ${n} ${s(n,'jogador','jogadores')}`,
+  hostStarts:'O anfitrião começa a partida quando forem 5.',
+  endHelpHost:'Clica quando o jogo de LoL acabar.',endHelp:'Quando o jogo de LoL acabar, o anfitrião clica em «Fim do jogo».',
+  resHost:'Ganharam ou perderam o jogo?',resWait:'À espera do anfitrião: vai indicar se o jogo foi ganho ou perdido.',
+  votesLbl:'Votos: ',seeQuests:'Ver as missões',seeResults:'Ver os resultados',questN:(i,n)=>`Missão ${i} / ${n}`,ptsIfDone:p=>`+${p} pts se cumprida`,
+  discussHost:'Falem sobre isso e depois decide.',discuss:'Falem sobre isso: o anfitrião decide.',
+  talkN:(i,n,x)=>`Vez de falar ${i} / ${n} · ${x} s cada um`,youExcl:'Tu!',doneTalking:'Já acabei de falar',nextSpeaker:'Passar ao seguinte',spoke:'já falou',speaking:'a falar',
+  votesCount:(n,m)=>`${n}/${m} votos`,youTag:'tu',yourVote:'O teu voto',vote:'Votar',voted:'votou',
+  seriesEndInfo:r=>`fim da série (${r} ${s(r,'ronda','rondas')})`,teamWin:'Vitória da equipa',teamLose:'Derrota da equipa',
+  myGain:(g,q)=>`+${g} pts para ti`+(q?` (${q} da missão)`:''),impTag:'impostor',noVote:'não votou',votedFor:n=>`votou em ${n}`,
+  nobody:'Ninguém',tie:p=>`Empate a ${p}`,noPoints:'Nenhum ponto marcado',nextRound:(r,t)=>`Ronda seguinte (${r}/${t})`,
+  hostNewSeries:'O anfitrião pode começar uma nova série.',hostNextRound:'O anfitrião vai começar a próxima ronda.',
+  legalHtml:`<h2>Aviso legal</h2>
+<p><b>Editor:</b> este site é um projeto pessoal e gratuito, editado por um particular sem fins profissionais. De acordo com a lei francesa, a sua identidade foi comunicada ao fornecedor de alojamento.</p>
+<p><b>Alojamento:</b> Render Services, Inc., São Francisco, Califórnia, Estados Unidos (<a href="https://render.com" rel="noopener">render.com</a>).</p>
+<p><b>Propriedade intelectual:</b> jogo de fãs, sem ligação à Riot Games nem aprovado pela Riot Games. League of Legends e os nomes e imagens dos campeões pertencem à Riot Games, Inc. As imagens dos campeões são carregadas a partir dos servidores da Riot (Data Dragon).</p>`,
+  privacyHtml:`<h2>Privacidade</h2>
+<p><b>Sem conta nem e-mail.</b> O site só pede uma alcunha. Fica guardada no teu navegador para a próxima vez, e no servidor só enquanto dura a partida: as partidas são apagadas quando todos os jogadores saem.</p>
+<p><b>Serviços externos:</b> para mostrar a página, o teu navegador contacta o Google Fonts (tipos de letra) e a Riot Games (imagens dos campeões), que recebem o teu endereço IP. O alojamento, Render, guarda registos técnicos.</p>
+<p><b>Publicidade:</b> o site pode mostrar anúncios do Google AdSense. A Google e os seus parceiros podem usar cookies para mostrar anúncios, personalizados ou não conforme a tua escolha. O teu consentimento é pedido na primeira visita e podes alterá-lo a qualquer momento. Mais informações: <a href="https://policies.google.com/technologies/ads?hl=pt-PT" rel="noopener">como a Google usa os cookies de publicidade</a>.</p>
+<p><b>Os teus direitos:</b> o site não guarda nenhum dado sobre ti depois de a partida acabar. Para qualquer questão podes contactar a autoridade francesa de proteção de dados, a CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
+<p class="tag">Atualizado em dezembro de 2026.</p>`
+}};
+const LANG_NAMES={fr:'Français',en:'English',es:'Español',pt:'Português'};
+// Onglet Réseaux. Un lien vide ('') n'est pas affiché : il suffit de le remplir pour qu'il apparaisse.
+const SOCIALS=[
+  {id:'twitch',name:'Twitch',url:'https://www.twitch.tv/moha_mtvv',sub:'moha_mtvv',color:'#9146ff',path:'M4 2 2 6v14h5v3h3l3-3h4l5-5V2zm16 12-3 3h-4l-3 3v-3H6V4h14zM15 7h2v5h-2zm-5 0h2v5h-2z'},
+  {id:'youtube',name:'YouTube',url:'https://www.youtube.com/@moha_mtv',sub:'@moha_mtv',color:'#ff0033',path:'M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z'},
+  {id:'instagram',name:'Instagram',url:'https://www.instagram.com/mohamed_mtv/',sub:'mohamed_mtv',color:'#e4405f',path:'M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z'},
+  {id:'tiktok',name:'TikTok',url:'https://www.tiktok.com/@moha_mtvv',sub:'@moha_mtvv',color:'#f0e6d2',path:'M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2-2.8V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7z'},
+  {id:'discord',name:'Discord',url:'',subKey:'socDiscord',color:'#5865f2',path:'M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4-2 1 1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z'},
+  {id:'momo',name:'Discord de Momo',url:'',subKey:'socMomo',color:'#5865f2',path:'M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4-2 1 1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z'},
+  {id:'tipeee',name:'Tipeee',url:'',subKey:'socTip',color:'#e5465d',path:'M12 21s-7.5-4.6-9.5-9.3C1 8.2 3.2 4.5 6.8 4.5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3 3.6 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z'},
+];
+Object.assign(I18N.fr,{socials:'Réseaux',socDiscord:'Le Discord du jeu',socMomo:'Ma communauté',socTip:'Soutenir le site'});
+Object.assign(I18N.en,{socials:'Socials',socDiscord:'The game’s Discord',socMomo:'My community',socTip:'Support the site'});
+Object.assign(I18N.es,{socials:'Redes',socDiscord:'El Discord del juego',socMomo:'Mi comunidad',socTip:'Apoyar la web'});
+Object.assign(I18N.pt,{socials:'Redes',socDiscord:'O Discord do jogo',socMomo:'A minha comunidade',socTip:'Apoiar o site'});
+// Messages d'erreur du serveur (envoyés en français) -> traduction
+const ERR={
+  'Entre ton pseudo.':{en:'Enter your nickname.',es:'Escribe tu apodo.',pt:'Escreve a tua alcunha.'},
+  'Aucune partie avec ce code.':{en:'No game with this code.',es:'No hay ninguna partida con este código.',pt:'Não há nenhuma partida com este código.'},
+  'La partie a déjà commencé.':{en:'The game has already started.',es:'La partida ya ha empezado.',pt:'A partida já começou.'},
+  'La partie est pleine (5 joueurs).':{en:'The game is full (5 players).',es:'La partida está llena (5 jugadores).',pt:'A partida está cheia (5 jogadores).'},
+  'Ce pseudo est déjà pris dans cette partie.':{en:'This nickname is already taken in this game.',es:'Este apodo ya está en uso en esta partida.',pt:'Esta alcunha já está a ser usada nesta partida.'},
+  'Session invalide.':{en:'Invalid session.',es:'Sesión no válida.',pt:'Sessão inválida.'},
+  'Seul l’hôte peut lancer.':{en:'Only the host can start.',es:'Solo el anfitrión puede empezar.',pt:'Só o anfitrião pode começar.'},
+  'Manche déjà en cours.':{en:'A round is already in progress.',es:'Ya hay una ronda en curso.',pt:'Já há uma ronda a decorrer.'},
+  'Il faut exactement 5 joueurs.':{en:'You need exactly 5 players.',es:'Hacen falta exactamente 5 jugadores.',pt:'São precisos exatamente 5 jogadores.'},
+  'La série est finie : lance une nouvelle série.':{en:'The series is over: start a new series.',es:'La serie ha terminado: empieza una nueva serie.',pt:'A série acabou: começa uma nova série.'},
+  'Pas de vote en cours.':{en:'No vote in progress.',es:'No hay ninguna votación en curso.',pt:'Não há nenhuma votação a decorrer.'},
+  'Vote invalide.':{en:'Invalid vote.',es:'Voto no válido.',pt:'Voto inválido.'},
+  'Seul l’hôte peut faire ça.':{en:'Only the host can do that.',es:'Solo el anfitrión puede hacer eso.',pt:'Só o anfitrião pode fazer isso.'},
+  'Pas de game en cours.':{en:'No game in progress.',es:'No hay ninguna partida en curso.',pt:'Não há nenhum jogo a decorrer.'},
+  'Pas de tour de parole en cours.':{en:'No speaking turn in progress.',es:'No hay ningún turno de palabra en curso.',pt:'Não há nenhuma vez de falar a decorrer.'},
+  'Seul celui qui parle ou l’hôte peut passer.':{en:'Only the speaker or the host can skip.',es:'Solo quien habla o el anfitrión pueden pasar.',pt:'Só quem está a falar ou o anfitrião podem passar.'},
+  'La quête se choisit en début de manche.':{en:'Quests are picked at the start of the round.',es:'La misión se elige al principio de la ronda.',pt:'A missão escolhe-se no início da ronda.'},
+  'Tu as déjà ta quête.':{en:'You already have your quest.',es:'Ya tienes tu misión.',pt:'Já tens a tua missão.'},
+  'Difficulté inconnue.':{en:'Unknown difficulty.',es:'Dificultad desconocida.',pt:'Dificuldade desconhecida.'},
+  'Aucune quête de ce niveau pour ta lane.':{en:'No quest of this level for your lane.',es:'No hay misiones de este nivel para tu línea.',pt:'Não há missões deste nível para a tua lane.'},
+  'C’est l’hôte qui valide les quêtes.':{en:'The host decides on the quests.',es:'El anfitrión es quien valida las misiones.',pt:'É o anfitrião que avalia as missões.'},
+  'Pas de quête à juger maintenant.':{en:'No quest to judge right now.',es:'No hay ninguna misión que juzgar ahora.',pt:'Não há nenhuma missão para avaliar agora.'},
+  'Cette quête est déjà jugée.':{en:'This quest has already been judged.',es:'Esta misión ya está juzgada.',pt:'Esta missão já foi avaliada.'},
+  'Rien à corriger.':{en:'Nothing to fix.',es:'No hay nada que corregir.',pt:'Não há nada para corrigir.'},
+  'Seul l’hôte peut donner le résultat.':{en:'Only the host can give the result.',es:'Solo el anfitrión puede dar el resultado.',pt:'Só o anfitrião pode dar o resultado.'},
+  'La game n’est pas finie.':{en:'The game isn’t over.',es:'La partida no ha terminado.',pt:'O jogo ainda não acabou.'},
+  'Seulement dans le salon.':{en:'Only in the waiting room.',es:'Solo en la sala de espera.',pt:'Só na sala de espera.'},
+  'Entre 1 et 10 manches.':{en:'Between 1 and 10 rounds.',es:'Entre 1 y 10 rondas.',pt:'Entre 1 e 10 rondas.'},
+  'Manche en cours.':{en:'Round in progress.',es:'Ronda en curso.',pt:'Ronda a decorrer.'},
+};
+const pickLang=()=>{
+  // Anglais par défaut ; chaque joueur peut changer (son choix est gardé dans son navigateur)
+  try{const l=localStorage.getItem('imp-lang');if(I18N[l])return l}catch(e){}
+  return 'en';
+};
+let lang=pickLang();
+const T=(k,...a)=>{const v=(I18N[lang][k]!==undefined?I18N[lang][k]:I18N.fr[k]);return typeof v==='function'?v(...a):v};
+const trErr=m=>{
+  if(lang==='fr'||!m)return m;
+  if(ERR[m]&&ERR[m][lang])return ERR[m][lang];
+  const d=/^Déjà (\d+) manches jouées\.$/.exec(m);
+  if(d)return {en:`${d[1]} rounds already played.`,es:`Ya se han jugado ${d[1]} rondas.`,pt:`Já foram jogadas ${d[1]} rondas.`}[lang];
+  return m;
+};
+// Texte d'une quête dans la langue du joueur
+const qt=q=>q&&q.t?(typeof q.t==='string'?q.t:(q.t[lang]||q.t.fr)):'';
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.title=T('title');
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=T(e.dataset.t);
+  for(const e of document.querySelectorAll('[data-th]'))e.innerHTML=T(e.dataset.th);
+  for(const e of document.querySelectorAll('[data-tp]'))e.placeholder=T(e.dataset.tp);
+  for(const e of document.querySelectorAll('[data-ta]'))e.setAttribute('aria-label',T(e.dataset.ta));
+  for(const e of document.querySelectorAll('.langs'))e.innerHTML=Object.keys(I18N).map(k=>`<button class="${k===lang?'on':''}" data-lang="${k}" lang="${k}" aria-pressed="${k===lang}" title="${LANG_NAMES[k]}">${k.toUpperCase()}</button>`).join('');
+  $('socials').innerHTML=SOCIALS.filter(x=>x.url).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x.path}" fill="${x.color}"/></svg><span>${esc(x.name)}<small>${esc(x.subKey?T(x.subKey):x.sub)}</small></span></a>`).join('');
+  introKey='';
+  if(st&&!legalHash())render();
+}
+const socOpen=o=>{$('socials').classList.toggle('hide',!o);$('socbtn').setAttribute('aria-expanded',o)};
+$('socbtn').onclick=e=>{e.stopPropagation();socOpen($('socials').classList.contains('hide'))};
+document.addEventListener('click',e=>{if(!e.target.closest('#socials'))socOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')socOpen(false)});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.langs button[data-lang]');if(!b)return;
+  lang=b.dataset.lang;try{localStorage.setItem('imp-lang',lang)}catch(err){}
+  applyLang();
+});
+
 const COLORS=['#0ac8b9','#c8aa6e','#e0414c','#7b5cff','#3fb950'];
 const av=(i,name)=>`<svg class="av" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1 39 20 20 39 1 20z" fill="#010a13" stroke="${COLORS[i%COLORS.length]}" stroke-width="2"/><path d="M20 6 34 20 20 34 6 20z" fill="${COLORS[i%COLORS.length]}" opacity=".18"/><text x="20" y="26" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" font-size="16" fill="#f0e6d2">${esc((name||'?').charAt(0).toUpperCase())}</text></svg>`;
 const sess={get(){try{return JSON.parse(sessionStorage.getItem('imp')||'null')}catch(e){return null}},set(v){try{v?sessionStorage.setItem('imp',JSON.stringify(v)):sessionStorage.removeItem('imp')}catch(e){}}};
-let me=sess.get(),es=null,st=null,lastRound=-1,talkDeadline=0;
+let me=sess.get(),es=null,st=null,lastRound=-1,talkDeadline=0,introKey='';
 
 try{$('name').value=localStorage.getItem('imp-name')||''}catch(e){}
 const qc=new URLSearchParams(location.search).get('c');
 if(qc)$('joincode').value=qc.toUpperCase().slice(0,4);
 
 function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,1800)}
-function show(id){for(const s of ['home','lobby','intro','game','verdictsec','talksec','votesec','end'])$(s).classList.toggle('hide',s!==id)}
+function show(id){for(const x of ['home','lobby','intro','game','verdictsec','talksec','votesec','end','legal'])$(x).classList.toggle('hide',x!==id);fillAds($(id))}
+
+// Publicité AdSense : seulement à l'accueil, au salon et aux résultats (jamais pendant la partie).
+// Rien ne s'affiche tant que le serveur n'a pas reçu ADSENSE_CLIENT et ADSENSE_SLOT.
+const ADS={client:'__ADSENSE_CLIENT__',slot:'__ADSENSE_SLOT__'};
+const adsOn=/^ca-pub-\d+$/.test(ADS.client)&&/^\d+$/.test(ADS.slot);
+if(adsOn){const x=document.createElement('script');x.async=true;x.crossOrigin='anonymous';x.src=`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS.client}`;document.head.appendChild(x)}
+function fillAds(sec){
+  if(!adsOn||!sec)return;
+  for(const d of sec.querySelectorAll('.adslot:not([data-filled])')){
+    d.dataset.filled=1;d.classList.remove('hide');
+    d.innerHTML=`<span class="adlabel" data-t="ad">${T('ad')}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${ADS.client}" data-ad-slot="${ADS.slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+    try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}
+  }
+}
+
+// Pages légales (#mentions, #confidentialite)
+const legalHash=()=>/^#(mentions|confidentialite)$/.test(location.hash);
+function route(){
+  if(legalHash()){show('legal');const b=$(location.hash.slice(1)+'-box');if(b)b.scrollIntoView();return true}
+  return false;
+}
+addEventListener('hashchange',()=>{if(!route()){if(st)render();else show('home');scrollTo(0,0)}});
 
 async function api(action,body){
   const r=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  const j=await r.json().catch(()=>({error:'Erreur réseau.'}));
-  if(!r.ok)throw new Error(j.error||'Erreur.');
+  const j=await r.json().catch(()=>({error:T('netErr')}));
+  if(!r.ok)throw new Error(trErr(j.error)||T('err'));
   return j;
 }
 const act=(a,extra={})=>api(a,{code:me.code,token:me.token,...extra});
@@ -402,13 +741,13 @@ function connect(){
   if(es)es.close();
   es=new EventSource(`/api/events?code=${encodeURIComponent(me.code)}&token=${encodeURIComponent(me.token)}`);
   es.onmessage=e=>{st=JSON.parse(e.data);if(st.talkLeft!==undefined)talkDeadline=Date.now()+st.talkLeft;render()};
-  es.onerror=()=>{if(es.readyState===2){reset();$('err').textContent='Partie introuvable ou terminée.'}};
+  es.onerror=()=>{if(es.readyState===2){reset();$('err').textContent=T('errNoGame')}};
 }
 function reset(){if(es)es.close();es=null;me=null;st=null;sess.set(null);show('home')}
 
 function nameOk(){
   const n=$('name').value.trim();
-  if(!n){$('err').textContent='Entre ton nom d’invocateur.';$('name').focus();return null}
+  if(!n){$('err').textContent=T('errName');$('name').focus();return null}
   try{localStorage.setItem('imp-name',n)}catch(e){}
   return n;
 }
@@ -419,7 +758,7 @@ $('create').onclick=async()=>{
 $('join').onclick=async()=>{
   const name=nameOk();if(!name)return;
   const code=$('joincode').value.trim().toUpperCase();
-  if(code.length!==4){$('err').textContent='Le code fait 4 lettres.';return}
+  if(code.length!==4){$('err').textContent=T('errCode');return}
   try{me=await api('join',{name,code});sess.set(me);connect()}catch(e){$('err').textContent=e.message}
 };
 $('joincode').addEventListener('keydown',e=>{if(e.key==='Enter')$('join').click()});
@@ -427,15 +766,15 @@ $('name').addEventListener('input',()=>$('err').textContent='');
 
 $('copy').onclick=async()=>{
   const link=location.origin+'/?c='+st.code;
-  try{await navigator.clipboard.writeText(link);toast('Lien copié')}catch(e){toast(link)}
+  try{await navigator.clipboard.writeText(link);toast(T('linkCopied'))}catch(e){toast(link)}
 };
 $('start').onclick=()=>act(st.ended?'newseries':'start').catch(e=>$('lerr').textContent=e.message);
 $('again').onclick=()=>act(st.ended?'newseries':'start').catch(e=>toast(e.message));
 // Fin de série : 2 clics (le 1er demande confirmation dans le bouton lui-même, sans fenêtre)
 for(const b of document.querySelectorAll('.endser'))b.onclick=()=>{
   if(b.dataset.armed){act('endseries').catch(e=>toast(e.message));return}
-  b.dataset.armed=1;b.textContent='Sûr ? Re-clique';
-  setTimeout(()=>{delete b.dataset.armed;b.textContent='Fin de série'},3000);
+  b.dataset.armed=1;b.textContent=T('sure');
+  setTimeout(()=>{delete b.dataset.armed;b.textContent=T('endSeries')},3000);
 };
 $('rounds').innerHTML=Array.from({length:10},(_,i)=>`<button data-n="${i+1}">${i+1}</button>`).join('');
 $('rounds').onclick=e=>{const b=e.target.closest('button[data-n]');if(b&&!b.disabled)act('config',{total:+b.dataset.n}).catch(err=>toast(err.message))};
@@ -447,9 +786,9 @@ $('talkskip').onclick=()=>act('skiptalk',{idx:st.talkIdx}).catch(e=>toast(e.mess
 // Compte à rebours du tour de parole
 setInterval(()=>{
   if(!st||st.phase!=='talk')return;
-  const left=Math.max(0,talkDeadline-Date.now()),s=Math.ceil(left/1000);
-  $('talktime').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
-  $('talktime').classList.toggle('low',s<=10);
+  const left=Math.max(0,talkDeadline-Date.now()),x=Math.ceil(left/1000);
+  $('talktime').textContent=`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;
+  $('talktime').classList.toggle('low',x<=10);
   $('talkbar').style.width=`${100*left/(st.talkSecs*1000)}%`;
 },200);
 for(const b of document.querySelectorAll('.leave'))b.onclick=()=>{act('leave').catch(()=>{});reset()};
@@ -461,41 +800,41 @@ const pts=n=>`${n} pt${Math.abs(n)>1?'s':''}`;
 const LANES={top:'Top',jungle:'Jungle',mid:'Mid',adc:'ADC',support:'Support'};
 const laneTag=l=>l?`<span class="lanetag">${LANES[l]}</span>`:'';
 const laneLine=p=>p.lane?`${laneTag(p.lane)} <span class="champ-s">${esc(p.champ||'')}</span>`:'';
-const qText=q=>q.t?`${esc(q.t)}${q.louche?' <span class="louche">(louche)</span>':''}`:'<i>Pas de quête choisie</i>';
+const qText=q=>q.t?esc(qt(q)):`<i>${T('noQuest')}</i>`;
 // Intro de manche : 0 rôle, 1 lane, 2 champion, 3 quête, 4 fini (mémorisé pour la manche, même si on recharge)
 const stepKey=()=>`imp-step-${st.code}-${st.round}`;
 const getStep=()=>{try{return +(sessionStorage.getItem(stepKey())||0)}catch(e){return 0}};
 const setStep=n=>{try{sessionStorage.setItem(stepKey(),n)}catch(e){}render()};
 $('stepnext').onclick=()=>setStep(getStep()+1);
 $('stepbody').onclick=e=>{const b=e.target.closest('button[data-lvl]');if(b)act('pickquest',{level:+b.dataset.lvl}).catch(err=>toast(err.message))};
-let introKey='';
+const lvlBtns=()=>`<div class="lvl"><button data-lvl="1">${T('easy')}<small>10 pts</small></button><button data-lvl="2">${T('medium')}<small>20 pts</small></button><button data-lvl="3">${T('hard')}<small>30 pts</small></button></div>`;
 function renderIntro(step){
   // Ne pas redessiner (ni rejouer l'animation) quand un autre joueur agit
-  const k=`${st.round}|${step}|${st.quest?st.quest.t:''}`;if(k===introKey)return;introKey=k;
+  const k=`${lang}|${st.round}|${step}|${qt(st.quest)}`;if(k===introKey)return;introKey=k;
   const meP=st.players.find(p=>p.id===st.me)||{},imp=st.role==='imposteur';
-  $('stepn').textContent=`Étape ${step+1} / 4`;
+  $('stepn').textContent=T('step',step+1);
   $('stepbox').className='box step'+(step===0?(imp?' imp':' inn'):'');
-  let h='',next=true,label='Suivant';
+  let h='',next=true,label=T('next');
   if(step===0){
-    h=`<svg class="big" viewBox="0 0 120 120" aria-hidden="true"><use href="${imp?'#blade':'#shield'}"/></svg><p class="steplabel">Ton rôle</p><p class="stepval">${imp?'Imposteur':'Innocent'}</p><p class="mission">${imp?'Ta mission : <b>fais perdre la game</b> à ton équipe, sans te faire démasquer.':'Ta mission : <b>gagne la game</b> et <b>démasque l’imposteur</b>.'}</p>`;
+    h=`<svg class="big" viewBox="0 0 120 120" aria-hidden="true"><use href="${imp?'#blade':'#shield'}"/></svg><p class="steplabel">${T('yourRole')}</p><p class="stepval">${imp?T('roleImp'):T('roleInn')}</p><p class="mission">${imp?T('missionImp'):T('missionInn')}</p>`;
   }else if(step===1){
-    h=`<p class="steplabel">Ta lane</p><p class="stepval hexv">${LANES[meP.lane]}</p>`;
+    h=`<p class="steplabel">${T('yourLane')}</p><p class="stepval hexv">${LANES[meP.lane]}</p>`;
   }else if(step===2){
-    h=`<p class="steplabel">Ton champion</p>${meP.champImg?`<img class="champimg" src="${esc(meP.champImg)}" alt="" onerror="this.remove()">`:''}<p class="stepval goldv champname">${esc(meP.champ)}</p><p class="stepsub">${LANES[meP.lane]}</p>`;
+    h=`<p class="steplabel">${T('yourChamp')}</p>${meP.champImg?`<img class="champimg" src="${esc(meP.champImg)}" alt="" onerror="this.remove()">`:''}<p class="stepval goldv champname">${esc(meP.champ)}</p><p class="stepsub">${LANES[meP.lane]}</p>`;
   }else if(!st.quest){
-    h=`<p class="steplabel">Ta quête</p><p class="stepsub" style="margin:10px auto 18px">Choisis la difficulté : une quête secrète au hasard pour ta lane. Choix définitif.</p><div class="lvl"><button data-lvl="1">Facile<small>10 pts</small></button><button data-lvl="2">Moyenne<small>20 pts</small></button><button data-lvl="3">Difficile<small>30 pts</small></button></div>`;
+    h=`<p class="steplabel">${T('yourQuest')}</p><p class="stepsub" style="margin:10px auto 18px">${T('chooseDiff')}</p>${lvlBtns()}`;
     next=false;
   }else{
-    h=`<p class="steplabel">Ta quête secrète · +${st.quest.pts} pts</p><p class="stepq">${esc(st.quest.t)}</p><p class="stepsub">Elle sera révélée à tous après les votes.</p>`;
-    label='Commencer';
+    h=`<p class="steplabel">${T('yourSecretQuest',st.quest.pts)}</p><p class="stepq">${esc(qt(st.quest))}</p><p class="stepsub">${T('revealedAfter')}</p>`;
+    label=T('start');
   }
   $('stepbody').innerHTML=h;
   $('stepnext').classList.toggle('hide',!next);
   $('stepnext').textContent=label;
 }
-document.querySelector('.lvl').onclick=e=>{const b=e.target.closest('button[data-lvl]');if(b)act('pickquest',{level:+b.dataset.lvl}).catch(err=>toast(err.message))};
+document.querySelector('#qpick .lvl').onclick=e=>{const b=e.target.closest('button[data-lvl]');if(b)act('pickquest',{level:+b.dataset.lvl}).catch(err=>toast(err.message))};
 // Liste des quêtes avec leur état (jugée réussie / ratée / à venir)
-const qStatus=q=>!q.t?'—':q.done===null?'…':q.done?'✓ réussie':'✗ ratée';
+const qStatus=q=>!q.t?'—':q.done===null?'…':q.done?T('qDone'):T('qFail');
 function questList(id,onlyJudged){
   $(id).innerHTML=st.players.map((p,i)=>{
     const q=st.quests[p.id];
@@ -513,31 +852,32 @@ function showReveal(label){
   if(revSeen())return;
   const p=st.players.find(x=>x.id===st.impostor);
   const found=st.players.filter(x=>x.id!==st.impostor&&st.votes[x.id]===st.impostor).map(x=>x.name);
-  $('irname').textContent=(p?p.name:'?')+(st.impostor===st.me?' (toi !)':'');
-  $('irfound').textContent=found.length?`Trouvé par ${found.join(', ')}`:'Personne ne l’a trouvé !';
+  $('irname').textContent=(p?p.name:'?')+(st.impostor===st.me?T('you'):'');
+  $('irfound').textContent=found.length?T('foundBy',found.join(', ')):T('nobodyFound');
   $('irok').textContent=label;
   $('impreveal').classList.remove('hide');
 }
 function render(){
+  if(legalHash())return;
   const P=st.players,isHost=st.host===st.me;
   if(st.phase!=='quests'&&st.phase!=='reveal')$('impreveal').classList.add('hide');
   const nm=id=>{const p=P.find(x=>x.id===id);return p?p.name:'?'};
   const playing=st.round>0&&!st.ended;
   for(const b of document.querySelectorAll('.endser'))b.classList.toggle('hide',!isHost||st.ended||(st.phase==='lobby'&&st.round===0));
-  const mtxt=`manche ${st.round}/${st.total}`;
+  const mtxt=T('round',st.round,st.total);
   if(st.phase==='lobby'){
     show('lobby');
     $('code').textContent=st.code;
-    $('count').textContent=`Invocateurs ${P.length}/${st.max}`;
-    let h=P.map((p,i)=>`<li class="${p.online?'':'off'} ${p.id===st.me?'mine':''}">${av(i,p.name)}<span class="pn">${esc(p.name)}</span><span class="tag ${p.id===st.host?'h':''}">${p.id===st.host?'Hôte':''}${p.online?'':' · hors ligne'}</span><span class="pts">${pts(p.score)}</span></li>`).join('');
-    for(let i=P.length;i<st.max;i++)h+=`<li class="empty">En attente d'un invocateur…</li>`;
+    $('count').textContent=T('players',P.length,st.max);
+    let h=P.map((p,i)=>`<li class="${p.online?'':'off'} ${p.id===st.me?'mine':''}">${av(i,p.name)}<span class="pn">${esc(p.name)}</span><span class="tag ${p.id===st.host?'h':''}">${p.id===st.host?T('host'):''}${p.online?'':T('offline')}</span><span class="pts">${pts(p.score)}</span></li>`).join('');
+    for(let i=P.length;i<st.max;i++)h+=`<li class="empty">${T('waitingPlayer')}</li>`;
     $('lplayers').innerHTML=h;
     for(const b of $('rounds').children){const n=+b.dataset.n;b.classList.toggle('on',n===st.total);b.disabled=!isHost||st.ended||n<st.round}
-    $('seriesinfo').textContent=st.ended?'Série terminée':playing?`Série en cours : ${st.round} manche${st.round>1?'s':''} jouée${st.round>1?'s':''} sur ${st.total}`:'';
+    $('seriesinfo').textContent=st.ended?T('seriesOver'):playing?T('seriesOn',st.round,st.total):'';
     $('start').classList.toggle('hide',!isHost);
     $('start').disabled=!st.ended&&P.length!==st.max;
-    $('start').textContent=st.ended?'Nouvelle série':P.length===st.max?(playing?`Lancer la manche ${st.round+1}/${st.total}`:'Lancer la partie'):`Il manque ${st.max-P.length} joueur${st.max-P.length>1?'s':''}`;
-    $('lerr').textContent=isHost?'':'L’hôte lance la partie quand vous êtes 5.';
+    $('start').textContent=st.ended?T('newSeries'):P.length===st.max?(playing?T('startRound',st.round+1,st.total):T('startGame')):T('missing',st.max-P.length);
+    $('lerr').textContent=isHost?'':T('hostStarts');
   }else if(st.phase==='roles'&&getStep()<4){
     show('intro');
     $('iinfo').textContent=`${st.code} · ${mtxt}`;
@@ -548,23 +888,23 @@ function render(){
     const imp=st.role==='imposteur';
     $('front').className='face front '+(imp?'imp':'inn');
     $('fronticon').setAttribute('href',imp?'#blade':'#shield');
-    $('role').textContent=imp?'Imposteur':'Innocent';
-    $('desc').textContent=imp?'Fais perdre la game à ton équipe, sans te faire démasquer.':'Gagne la game et démasque l’imposteur.';
+    $('role').textContent=imp?T('roleImp'):T('roleInn');
+    $('desc').textContent=imp?T('descImp'):T('descInn');
     const meP=P.find(p=>p.id===st.me)||{};
     $('mylane').textContent=LANES[meP.lane]||'';
     $('mychamp').textContent=meP.champ||'';
     $('qpick').classList.toggle('hide',!!st.quest);
     if(st.quest){
-      $('qtext').textContent=st.quest.t;
-      $('qmeta').innerHTML=`+${st.quest.pts} pts${st.quest.louche?' · <span class="louche">louche : on peut te prendre pour l’imposteur</span>':''} · révélée à tous après les votes`;
+      $('qtext').textContent=qt(st.quest);
+      $('qmeta').textContent=T('qmeta',st.quest.pts);
     }else{
-      $('qtext').textContent='Pas encore choisie : choisis sa difficulté sous la carte.';
+      $('qtext').textContent=T('qNotChosen');
       $('qmeta').textContent='';
     }
     $('ginfo').textContent=`${st.code} · ${mtxt}`;
-    $('gplayers').innerHTML=P.map((p,i)=>`<li class="${p.online?'':'off'} ${p.id===st.me?'mine':''}">${av(i,p.name)}<span class="qline"><span class="pn">${esc(p.name)}</span><small>${laneLine(p)}</small></span><span class="tag">${p.hasQuest?'quête choisie':'choisit sa quête…'}</span></li>`).join('');
+    $('gplayers').innerHTML=P.map((p,i)=>`<li class="${p.online?'':'off'} ${p.id===st.me?'mine':''}">${av(i,p.name)}<span class="qline"><span class="pn">${esc(p.name)}</span><small>${laneLine(p)}</small></span><span class="tag">${p.hasQuest?T('questChosen'):T('choosingQuest')}</span></li>`).join('');
     $('endgame').classList.toggle('hide',!isHost);
-    $('endgamehelp').textContent=isHost?'Clique quand la game LoL est terminée.':'Quand la game LoL est terminée, l’hôte clique sur « Fin de game ».';
+    $('endgamehelp').textContent=isHost?T('endHelpHost'):T('endHelp');
   }else if(st.phase==='result'||st.phase==='quests'){
     show('verdictsec');
     $('card').classList.remove('on');
@@ -575,20 +915,20 @@ function render(){
     $('qonebox').classList.toggle('hide',isRes);
     $('qlistbox').classList.toggle('hide',isRes||st.qidx===0);
     if(isRes){
-      $('vtext').textContent=isHost?'Vous avez gagné ou perdu la game ?':'En attente de l’hôte : il indique si la game est gagnée ou perdue.';
+      $('vtext').textContent=isHost?T('resHost'):T('resWait');
       $('vbtns').classList.toggle('hide',!isHost);
     }else{
       $('qimpname').textContent=nm(st.impostor);
       const found=P.filter(p=>p.id!==st.impostor&&st.votes[p.id]===st.impostor).map(p=>p.name);
-      $('qimpfound').textContent=found.length?`Trouvé par ${found.join(', ')}`:'Personne ne l’a trouvé !';
-      $('qvotes').innerHTML='Votes : '+P.filter(p=>st.votes[p.id]).map(p=>`${esc(p.name)} → <b>${esc(nm(st.votes[p.id]))}</b>`).join(' · ');
-      showReveal('Voir les quêtes');
+      $('qimpfound').textContent=found.length?T('foundBy',found.join(', ')):T('nobodyFound');
+      $('qvotes').innerHTML=esc(T('votesLbl'))+P.filter(p=>st.votes[p.id]).map(p=>`${esc(p.name)} → <b>${esc(nm(st.votes[p.id]))}</b>`).join(' · ');
+      showReveal(T('seeQuests'));
       const id=st.qorder[st.qidx],i=P.findIndex(p=>p.id===id),p=P[i]||{},q=st.quests[id]||{};
-      $('qonen').textContent=`${st.win?'Victoire':'Défaite'} · Quête ${st.qidx+1} / ${st.qorder.length}`;
-      $('qone').innerHTML=`<div class="qwho">${av(i,p.name)}<span class="pn">${esc(p.name)}</span>${laneLine(p)}</div><p class="stepq">${esc(q.t||'')}</p><p class="stepsub">+${q.pts} pts si réussie</p>`;
+      $('qonen').textContent=`${st.win?T('win'):T('lose')} · ${T('questN',st.qidx+1,st.qorder.length)}`;
+      $('qone').innerHTML=`<div class="qwho">${av(i,p.name)}<span class="pn">${esc(p.name)}</span>${laneLine(p)}</div><p class="stepq">${esc(qt(q))}</p><p class="stepsub">${T('ptsIfDone',q.pts)}</p>`;
       $('qonebtns').classList.toggle('hide',!isHost);
       $('qback').classList.toggle('hide',!isHost||st.qidx===0);
-      $('qonewait').textContent=isHost?'Discutez-en ensemble, puis valide.':'Discutez-en ensemble : l’hôte valide.';
+      $('qonewait').textContent=isHost?T('discussHost'):T('discuss');
       questList('qjudge',true);
     }
   }else if(st.phase==='talk'){
@@ -596,23 +936,23 @@ function render(){
     $('card').classList.remove('on');
     $('tinfo').textContent=`${st.code} · ${mtxt}`;
     const id=st.talkOrder[st.talkIdx],i=P.findIndex(p=>p.id===id),p=P[i]||{},mine=id===st.me;
-    $('talkn').textContent=`Tour de parole ${st.talkIdx+1} / ${st.talkOrder.length} · ${st.talkSecs} s chacun`;
-    $('talkwho').innerHTML=`<div class="talkav">${av(i,p.name)}</div><p class="stepval goldv">${mine?'Toi !':esc(p.name)}</p><p class="stepsub">${laneLine(p)}</p>`;
+    $('talkn').textContent=T('talkN',st.talkIdx+1,st.talkOrder.length,st.talkSecs);
+    $('talkwho').innerHTML=`<div class="talkav">${av(i,p.name)}</div><p class="stepval goldv">${mine?T('youExcl'):esc(p.name)}</p><p class="stepsub">${laneLine(p)}</p>`;
     $('talkskip').classList.toggle('hide',!mine&&!isHost);
-    $('talkskip').textContent=mine?'J’ai fini de parler':'Passer au suivant';
+    $('talkskip').textContent=mine?T('doneTalking'):T('nextSpeaker');
     $('talkorder').innerHTML=st.talkOrder.map((tid,k)=>{
       const j=P.findIndex(x=>x.id===tid),x=P[j]||{};
-      return `<li class="${tid===st.me?'mine':''} ${k<st.talkIdx?'off':''}"><span class="rank">${k+1}</span>${av(j,x.name)}<span class="pn">${esc(x.name)}</span><span class="tag">${k<st.talkIdx?'a parlé':k===st.talkIdx?'parle':''}</span></li>`;
+      return `<li class="${tid===st.me?'mine':''} ${k<st.talkIdx?'off':''}"><span class="rank">${k+1}</span>${av(j,x.name)}<span class="pn">${esc(x.name)}</span><span class="tag">${k<st.talkIdx?T('spoke'):k===st.talkIdx?T('speaking'):''}</span></li>`;
     }).join('');
   }else if(st.phase==='vote'){
     show('votesec');
     $('card').classList.remove('on');
     const nv=P.filter(p=>p.voted).length;
-    $('voinfo').textContent=`${st.code} · ${mtxt} · ${nv}/${P.length} votes`;
+    $('voinfo').textContent=`${st.code} · ${mtxt} · ${T('votesCount',nv,P.length)}`;
     $('vplayers').innerHTML=P.map((p,i)=>{
       const mine=p.id===st.me,picked=st.myVote===p.id;
-      const btn=mine?'<span class="tag">toi</span>':`<button class="${picked?'main':''}" data-v="${esc(p.id)}">${picked?'Ton vote':'Voter'}</button>`;
-      return `<li class="${p.online?'':'off'} ${mine?'mine':''}">${av(i,p.name)}<span class="qline"><span class="pn">${esc(p.name)}</span><small>${laneLine(p)}</small></span><span class="tag">${p.voted?'a voté':''}</span>${btn}</li>`;
+      const btn=mine?`<span class="tag">${T('youTag')}</span>`:`<button class="${picked?'main':''}" data-v="${esc(p.id)}">${picked?T('yourVote'):T('vote')}</button>`;
+      return `<li class="${p.online?'':'off'} ${mine?'mine':''}">${av(i,p.name)}<span class="qline"><span class="pn">${esc(p.name)}</span><small>${laneLine(p)}</small></span><span class="tag">${p.voted?T('voted'):''}</span>${btn}</li>`;
     }).join('');
     $('reveal').classList.toggle('hide',!isHost);
   }else{
@@ -620,7 +960,7 @@ function render(){
     show('end');
     $('card').classList.remove('on');
     const isRound=st.phase==='reveal';
-    $('einfo').textContent=st.ended?`${st.code} · fin de la série (${st.round} manche${st.round>1?'s':''})`:`${st.code} · ${mtxt}`;
+    $('einfo').textContent=st.ended?`${st.code} · ${T('seriesEndInfo',st.round)}`:`${st.code} · ${mtxt}`;
     $('roundbox').classList.toggle('hide',!isRound);
     $('votesbox').classList.toggle('hide',!isRound);
     $('questsbox').classList.toggle('hide',!isRound);
@@ -630,14 +970,14 @@ function render(){
         return `<li class="${p.id===st.me?'mine':''}">${av(i,p.name)}<span class="qline"><span class="pn">${esc(p.name)} ${q.t?(q.done?'✓':'✗'):''}</span><small>${laneLine(p)}<br>${qText(q)}</small></span><span class="pts">+${st.qgains[p.id]||0}</span></li>`;
       }).join('');
       $('impname').textContent=nm(st.impostor);
-      showReveal('Voir les résultats');
+      showReveal(T('seeResults'));
       $('verdict').className='verdict '+(st.win?'win':'lose');
-      $('verdict').textContent=st.win?'Victoire de l’équipe':'Défaite de l’équipe';
+      $('verdict').textContent=st.win?T('teamWin'):T('teamLose');
       const gv=st.gains[st.me]||0,gq=st.qgains[st.me]||0;
-      $('mygain').textContent=`+${pts(gv+gq)} pour toi`+(gq?` (dont ${gq} de quête)`:'');
+      $('mygain').textContent=T('myGain',gv+gq,gq);
       $('eplayers').innerHTML=P.map((p,i)=>{
         const v=st.votes[p.id],ok=v===st.impostor;
-        const what=p.id===st.impostor?'imposteur':!v?'n’a pas voté':`a voté ${esc(nm(v))}${ok?' ✓':''}`;
+        const what=p.id===st.impostor?T('impTag'):!v?T('noVote'):esc(T('votedFor',nm(v)))+(ok?' ✓':'');
         return `<li class="${p.id===st.me?'mine':''}">${av(i,p.name)}<span class="pn">${esc(p.name)}</span><span class="tag">${what}</span><span class="pts">+${st.gains[p.id]||0}</span></li>`;
       }).join('');
     }
@@ -648,18 +988,20 @@ function render(){
     $('finalbox').classList.toggle('hide',!st.ended);
     if(st.ended){
       const best=R.length?R[0].score:0,top=R.filter(p=>p.score===best);
-      $('champ').textContent=best>0?top.map(p=>p.name).join(' & '):'Personne';
-      $('champpts').textContent=best>0?(top.length>1?`Égalité à ${pts(best)}`:pts(best)):'Aucun point marqué';
+      $('champ').textContent=best>0?top.map(p=>p.name).join(' & '):T('nobody');
+      $('champpts').textContent=best>0?(top.length>1?T('tie',pts(best)):pts(best)):T('noPoints');
     }
     $('again').classList.toggle('hide',!isHost);
     $('again').disabled=!st.ended&&P.length!==st.max;
-    $('again').textContent=st.ended?'Nouvelle série':`Manche suivante (${st.round+1}/${st.total})`;
+    $('again').textContent=st.ended?T('newSeries'):T('nextRound',st.round+1,st.total);
     $('waithost').classList.toggle('hide',isHost);
-    $('waithost').textContent=st.ended?'L’hôte peut lancer une nouvelle série.':'L’hôte va lancer la prochaine manche.';
+    $('waithost').textContent=st.ended?T('hostNewSeries'):T('hostNextRound');
   }
 }
 
-if(me)connect();else show('home');
+applyLang();
+if(me)connect();
+if(!route()&&!me)show('home');
 }
 </script>
 </body>
