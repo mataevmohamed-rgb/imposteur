@@ -82,7 +82,11 @@ function viewFor(room, p) {
     for (const x of v.players) { x.lane = room.lanes.get(x.id); x.champ = room.champs.get(x.id); x.champImg = x.champ ? champImage(x.champ) : null; x.hasQuest = room.quests.has(x.id); }
     v.quest = room.quests.has(p.id) ? QUESTS[room.quests.get(p.id)] : null; // reste secrète jusqu'à la fin des votes
   }
-  if (room.phase === 'vote') v.myVote = room.votes.get(p.id) || null;
+  if (room.phase === 'vote') {
+    v.myVote = room.votes.get(p.id) || null;
+    v.voteLeft = Math.max(0, room.voteEnd - Date.now());
+    v.voteSecs = VOTE_MS / 1000;
+  }
   if (['talk', 'vote'].includes(room.phase)) v.win = room.win;
   // Après les votes : l'imposteur est révélé, puis les quêtes sont montrées à tous
   // et jugées une par une par l'hôte (null = pas encore jugée).
@@ -129,7 +133,10 @@ const IN_ROUND = ['roles', 'result', 'quests', 'talk', 'vote'];
 const inRound = room => IN_ROUND.includes(room.phase);
 const TALK_MS = Number(process.env.TALK_MS) || 60e3; // temps de parole par joueur
 
-function stopTalk(room) { clearTimeout(room.talkTimer); room.talkTimer = null; }
+const VOTE_MS = Number(process.env.VOTE_MS) || 10e3; // temps pour voter, après les tours de parole
+
+// Arrête les chronos en cours (tour de parole et vote).
+function stopTalk(room) { clearTimeout(room.talkTimer); room.talkTimer = null; clearTimeout(room.voteTimer); room.voteTimer = null; }
 
 // Passe la parole au joueur suivant ; après le dernier, on vote.
 function nextTalk(room) {
@@ -138,6 +145,9 @@ function nextTalk(room) {
   if (room.talkIdx >= room.talkOrder.length) {
     room.phase = 'vote';
     room.votes = new Map();
+    // 10 secondes pour voter : ceux qui n'ont pas voté à temps ne comptent pas.
+    room.voteEnd = Date.now() + VOTE_MS;
+    room.voteTimer = setTimeout(() => { if (room.phase === 'vote') { startQuests(room); push(room); } }, VOTE_MS);
   } else {
     room.talkEnd = Date.now() + TALK_MS;
     room.talkTimer = setTimeout(() => { if (room.phase === 'talk') { nextTalk(room); push(room); } }, TALK_MS);
@@ -154,6 +164,7 @@ function startTalk(room) {
 
 // Fin des votes : l'imposteur est révélé et on juge les quêtes une par une.
 function startQuests(room) {
+  stopTalk(room);
   room.qorder = room.players.map(x => x.id).filter(id => room.quests.has(id));
   room.qidx = 0;
   room.phase = 'quests';
