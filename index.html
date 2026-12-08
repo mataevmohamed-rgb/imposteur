@@ -361,6 +361,11 @@ button.loseb{background:linear-gradient(#a3202b,#4a0810);border-color:var(--red)
       <div class="talkbar"><span id="talkbar"></span></div>
       <button id="talkskip" class="main hide" style="width:100%;margin-top:18px"></button>
     </div>
+    <div class="box hide" id="tvotebox">
+      <h2 data-t="talkVoteTitle"></h2>
+      <p class="sub" style="margin:0 0 12px" data-t="talkVoteHint"></p>
+      <ul class="players" id="tvote"></ul>
+    </div>
     <div class="box"><h2 data-t="talkOrder"></h2><ul class="players" id="talkorder"></ul></div>
   </section>
 
@@ -458,6 +463,7 @@ fr:{
   votesLbl:'Votes : ',seeQuests:'Voir les quêtes',seeResults:'Voir les résultats',questN:(i,n)=>`Quête ${i} / ${n}`,ptsIfDone:p=>`+${p} pts si réussie`,
   discussHost:'Discutez-en ensemble, puis valide.',discuss:'Discutez-en ensemble : l’hôte valide.',
   talkN:(i,n,x)=>`Tour de parole ${i} / ${n} · ${x} s chacun`,youExcl:'Toi !',doneTalking:'J’ai fini de parler',nextSpeaker:'Passer au suivant',spoke:'a parlé',speaking:'parle',
+  talkVoteTitle:'Ton vote : qui est l’imposteur ?',talkVoteHint:'Vote pendant ta minute de parole. Si le temps se termine avant, ton vote ne compte pas.',voteFirst:'Vote d’abord pour passer ton tour',spokeVoted:'a voté',spokeNoVote:'n’a pas voté',
   votesCount:(n,m)=>`${n}/${m} votes`,youTag:'toi',yourVote:'Ton vote',vote:'Voter',voted:'a voté',
   seriesEndInfo:r=>`fin de la série (${r} ${s(r,'manche','manches')})`,teamWin:'Victoire de l’équipe',teamLose:'Défaite de l’équipe',
   myGain:(g,q)=>`+${g} pts pour toi`+(q?` (dont ${q} de quête)`:''),impTag:'imposteur',noVote:'n’a pas voté',votedFor:n=>`a voté ${n}`,
@@ -506,6 +512,7 @@ en:{
   votesLbl:'Votes: ',seeQuests:'See the quests',seeResults:'See the results',questN:(i,n)=>`Quest ${i} / ${n}`,ptsIfDone:p=>`+${p} pts if done`,
   discussHost:'Talk it over together, then decide.',discuss:'Talk it over together: the host decides.',
   talkN:(i,n,x)=>`Speaking turn ${i} / ${n} · ${x} s each`,youExcl:'You!',doneTalking:'I’m done talking',nextSpeaker:'Next speaker',spoke:'spoke',speaking:'speaking',
+  talkVoteTitle:'Your vote: who is the impostor?',talkVoteHint:'Vote during your minute of talking. If time runs out first, your vote doesn’t count.',voteFirst:'Vote first to end your turn',spokeVoted:'voted',spokeNoVote:'didn’t vote',
   votesCount:(n,m)=>`${n}/${m} votes`,youTag:'you',yourVote:'Your vote',vote:'Vote',voted:'voted',
   seriesEndInfo:r=>`end of the series (${r} ${s(r,'round','rounds')})`,teamWin:'Team victory',teamLose:'Team defeat',
   myGain:(g,q)=>`+${g} pts for you`+(q?` (${q} from your quest)`:''),impTag:'impostor',noVote:'didn’t vote',votedFor:n=>`voted ${n}`,
@@ -554,6 +561,7 @@ es:{
   votesLbl:'Votos: ',seeQuests:'Ver las misiones',seeResults:'Ver los resultados',questN:(i,n)=>`Misión ${i} / ${n}`,ptsIfDone:p=>`+${p} pts si se cumple`,
   discussHost:'Habladlo entre todos y luego decide.',discuss:'Habladlo entre todos: decide el anfitrión.',
   talkN:(i,n,x)=>`Turno de palabra ${i} / ${n} · ${x} s cada uno`,youExcl:'¡Tú!',doneTalking:'He terminado de hablar',nextSpeaker:'Pasar al siguiente',spoke:'ha hablado',speaking:'habla',
+  talkVoteTitle:'Tu voto: ¿quién es el impostor?',talkVoteHint:'Vota durante tu minuto de palabra. Si se acaba el tiempo antes, tu voto no cuenta.',voteFirst:'Vota primero para pasar el turno',spokeVoted:'ha votado',spokeNoVote:'no ha votado',
   votesCount:(n,m)=>`${n}/${m} votos`,youTag:'tú',yourVote:'Tu voto',vote:'Votar',voted:'ha votado',
   seriesEndInfo:r=>`fin de la serie (${r} ${s(r,'ronda','rondas')})`,teamWin:'Victoria del equipo',teamLose:'Derrota del equipo',
   myGain:(g,q)=>`+${g} pts para ti`+(q?` (${q} de la misión)`:''),impTag:'impostor',noVote:'no ha votado',votedFor:n=>`votó a ${n}`,
@@ -602,6 +610,7 @@ pt:{
   votesLbl:'Votos: ',seeQuests:'Ver as missões',seeResults:'Ver os resultados',questN:(i,n)=>`Missão ${i} / ${n}`,ptsIfDone:p=>`+${p} pts se cumprida`,
   discussHost:'Falem sobre isso e depois decide.',discuss:'Falem sobre isso: o anfitrião decide.',
   talkN:(i,n,x)=>`Vez de falar ${i} / ${n} · ${x} s cada um`,youExcl:'Tu!',doneTalking:'Já acabei de falar',nextSpeaker:'Passar ao seguinte',spoke:'já falou',speaking:'a falar',
+  talkVoteTitle:'O teu voto: quem é o impostor?',talkVoteHint:'Vota durante o teu minuto para falar. Se o tempo acabar antes, o teu voto não conta.',voteFirst:'Vota primeiro para passar a vez',spokeVoted:'votou',spokeNoVote:'não votou',
   votesCount:(n,m)=>`${n}/${m} votos`,youTag:'tu',yourVote:'O teu voto',vote:'Votar',voted:'votou',
   seriesEndInfo:r=>`fim da série (${r} ${s(r,'ronda','rondas')})`,teamWin:'Vitória da equipa',teamLose:'Derrota da equipa',
   myGain:(g,q)=>`+${g} pts para ti`+(q?` (${q} da missão)`:''),impTag:'impostor',noVote:'não votou',votedFor:n=>`votou em ${n}`,
@@ -641,9 +650,9 @@ Object.assign(I18N.fr,{rulesLink:'Règles',rulesHtml:`<h2>Règles du jeu</h2>
 <h3>4. Jouer la game</h3>
 <p>Lancez votre partie de LoL normalement. L’imposteur essaie de saboter discrètement (mauvais engages, morts « par accident », objectifs laissés…). Quand la game est finie, l’hôte clique sur « Fin de game » et indique si c’est une victoire ou une défaite.</p>
 <h3>5. Le débat</h3>
-<p>Chaque joueur a 1 minute pour parler, dans un ordre tiré au hasard : défendez-vous, accusez, expliquez vos actions. Celui qui parle peut passer son tour quand il a fini.</p>
+<p>Chaque joueur a 1 minute pour parler, dans un ordre tiré au hasard : défendez-vous, accusez, expliquez vos actions.</p>
 <h3>6. Le vote</h3>
-<p>Chacun vote contre le joueur qu’il pense être l’imposteur (on ne peut pas voter pour soi). Le vote reste secret jusqu’à la fin. Ensuite, l’imposteur est révélé à tout le monde.</p>
+<p>Chacun vote <b>pendant sa propre minute de parole</b> contre le joueur qu’il pense être l’imposteur (on ne peut pas voter pour soi). Si la minute se termine avant, le vote ne compte pas. On ne peut passer son tour qu’après avoir voté. Les votes restent secrets jusqu’à la fin. Quand tout le monde a parlé, l’imposteur est révélé.</p>
 <h3>7. Valider les quêtes</h3>
 <p>Les quêtes de chacun sont dévoilées une par une. Vous en discutez ensemble, puis l’hôte indique si chaque quête est réussie ou ratée.</p>
 <h3>8. Les points</h3>
@@ -670,9 +679,9 @@ Object.assign(I18N.en,{rulesLink:'Rules',rulesHtml:`<h2>How to play</h2>
 <h3>4. Play the match</h3>
 <p>Play your LoL match as usual. The impostor tries to sabotage quietly (bad engages, “accidental” deaths, giving up objectives…). When the match is over, the host clicks “Game over” and says whether it was a victory or a defeat.</p>
 <h3>5. The debate</h3>
-<p>Each player has 1 minute to talk, in a random order: defend yourself, accuse others, explain your plays. The speaker can end their turn early.</p>
+<p>Each player has 1 minute to talk, in a random order: defend yourself, accuse others, explain your plays.</p>
 <h3>6. The vote</h3>
-<p>Everyone votes for the player they think is the impostor (you can’t vote for yourself). Votes stay secret until the end. Then the impostor is revealed to everyone.</p>
+<p>Everyone votes <b>during their own minute of talking</b> for the player they think is the impostor (you can’t vote for yourself). If the minute runs out first, the vote doesn’t count. You can only end your turn once you’ve voted. Votes stay secret until the end. Once everyone has spoken, the impostor is revealed.</p>
 <h3>7. Judge the quests</h3>
 <p>Each player’s quest is revealed one by one. You talk it over, then the host marks each quest as done or failed.</p>
 <h3>8. Points</h3>
@@ -699,9 +708,9 @@ Object.assign(I18N.es,{rulesLink:'Reglas',rulesHtml:`<h2>Cómo se juega</h2>
 <h3>4. Jugar la partida</h3>
 <p>Jugad vuestra partida de LoL con normalidad. El impostor intenta sabotear con disimulo (malos engages, muertes «por accidente», objetivos regalados…). Al terminar, el anfitrión pulsa «Fin de la partida» e indica si fue victoria o derrota.</p>
 <h3>5. El debate</h3>
-<p>Cada jugador tiene 1 minuto para hablar, en orden aleatorio: defiéndete, acusa, explica tus jugadas. Quien habla puede pasar el turno cuando termine.</p>
+<p>Cada jugador tiene 1 minuto para hablar, en orden aleatorio: defiéndete, acusa, explica tus jugadas.</p>
 <h3>6. La votación</h3>
-<p>Cada uno vota al jugador que cree que es el impostor (no puedes votarte a ti mismo). Los votos son secretos hasta el final. Después se revela el impostor a todos.</p>
+<p>Cada uno vota <b>durante su propio minuto de palabra</b> al jugador que cree que es el impostor (no puedes votarte a ti mismo). Si el minuto se acaba antes, el voto no cuenta. Solo puedes pasar el turno después de votar. Los votos son secretos hasta el final. Cuando todos han hablado, se revela el impostor.</p>
 <h3>7. Juzgar las misiones</h3>
 <p>Las misiones se muestran una por una. Lo habláis entre todos y el anfitrión marca cada misión como cumplida o fallida.</p>
 <h3>8. Los puntos</h3>
@@ -728,9 +737,9 @@ Object.assign(I18N.pt,{rulesLink:'Regras',rulesHtml:`<h2>Como se joga</h2>
 <h3>4. Jogar o jogo</h3>
 <p>Joguem a vossa partida de LoL normalmente. O impostor tenta sabotar com discrição (maus engages, mortes «por acidente», objetivos oferecidos…). Quando o jogo acaba, o anfitrião clica em «Fim do jogo» e indica se foi vitória ou derrota.</p>
 <h3>5. O debate</h3>
-<p>Cada jogador tem 1 minuto para falar, por ordem aleatória: defende-te, acusa, explica as tuas jogadas. Quem está a falar pode passar a vez quando acabar.</p>
+<p>Cada jogador tem 1 minuto para falar, por ordem aleatória: defende-te, acusa, explica as tuas jogadas.</p>
 <h3>6. A votação</h3>
-<p>Cada um vota no jogador que acha que é o impostor (não podes votar em ti). Os votos ficam secretos até ao fim. Depois, o impostor é revelado a todos.</p>
+<p>Cada um vota <b>durante o seu próprio minuto para falar</b> no jogador que acha que é o impostor (não podes votar em ti). Se o minuto acabar antes, o voto não conta. Só podes passar a vez depois de votar. Os votos ficam secretos até ao fim. Quando todos tiverem falado, o impostor é revelado.</p>
 <h3>7. Avaliar as missões</h3>
 <p>As missões são mostradas uma a uma. Falam sobre isso e o anfitrião marca cada missão como cumprida ou falhada.</p>
 <h3>8. Os pontos</h3>
@@ -764,6 +773,8 @@ const ERR={
   'La série est finie : lance une nouvelle série.':{en:'The series is over: start a new series.',es:'La serie ha terminado: empieza una nueva serie.',pt:'A série acabou: começa uma nova série.'},
   'Pas de vote en cours.':{en:'No vote in progress.',es:'No hay ninguna votación en curso.',pt:'Não há nenhuma votação a decorrer.'},
   'Vote invalide.':{en:'Invalid vote.',es:'Voto no válido.',pt:'Voto inválido.'},
+  'Tu votes pendant ton tour de parole.':{en:'You vote during your speaking turn.',es:'Votas durante tu turno de palabra.',pt:'Votas durante a tua vez de falar.'},
+  'Vote d’abord pour l’imposteur.':{en:'Vote for the impostor first.',es:'Vota primero al impostor.',pt:'Vota primeiro no impostor.'},
   'Seul l’hôte peut faire ça.':{en:'Only the host can do that.',es:'Solo el anfitrión puede hacer eso.',pt:'Só o anfitrião pode fazer isso.'},
   'Pas de game en cours.':{en:'No game in progress.',es:'No hay ninguna partida en curso.',pt:'Não há nenhum jogo a decorrer.'},
   'Pas de tour de parole en cours.':{en:'No speaking turn in progress.',es:'No hay ningún turno de palabra en curso.',pt:'Não há nenhuma vez de falar a decorrer.'},
@@ -976,6 +987,7 @@ function questList(id,onlyJudged){
     return `<li class="${p.id===st.me?'mine':''}">${av(i,p.name)}<span class="qline"><span class="pn">${esc(p.name)} ${laneTag(p.lane)} ${q.t?`<span class="qmeta">+${q.pts}</span>`:''}</span><small>${qText(q)}</small></span><span class="tag ${q.done===true?'ok':q.done===false?'ko':''}">${qStatus(q)}</span></li>`;
   }).join('');
 }
+$('tvote').onclick=e=>{const b=e.target.closest('button[data-v]');if(b)act('vote',{target:b.dataset.v}).catch(err=>toast(err.message))};
 $('vplayers').onclick=e=>{const b=e.target.closest('button[data-v]');if(b)act('vote',{target:b.dataset.v}).catch(err=>toast(err.message))};
 
 const revKey=()=>`imp-rev-${st.code}-${st.round}`;
@@ -1073,10 +1085,19 @@ function render(){
     $('talkn').textContent=T('talkN',st.talkIdx+1,st.talkOrder.length,st.talkSecs);
     $('talkwho').innerHTML=`<div class="talkav">${av(i,p.name)}</div><p class="stepval goldv">${mine?T('youExcl'):esc(p.name)}</p><p class="stepsub">${laneLine(p)}</p>`;
     $('talkskip').classList.toggle('hide',!mine&&!isHost);
-    $('talkskip').textContent=mine?T('doneTalking'):T('nextSpeaker');
+    // Celui qui parle vote pendant sa minute : il ne peut passer son tour qu'après avoir voté.
+    $('talkskip').disabled=mine&&!st.myVote;
+    $('talkskip').textContent=mine?(st.myVote?T('doneTalking'):T('voteFirst')):T('nextSpeaker');
+    $('tvotebox').classList.toggle('hide',!mine);
+    if(mine)$('tvote').innerHTML=P.map((x,j)=>{
+      if(x.id===st.me)return '';
+      const picked=st.myVote===x.id;
+      return `<li class="${x.online?'':'off'}">${av(j,x.name)}<span class="qline"><span class="pn">${esc(x.name)}</span><small>${laneLine(x)}</small></span><button class="${picked?'main':''}" data-v="${esc(x.id)}">${picked?T('yourVote'):T('vote')}</button></li>`;
+    }).join('');
     $('talkorder').innerHTML=st.talkOrder.map((tid,k)=>{
       const j=P.findIndex(x=>x.id===tid),x=P[j]||{};
-      return `<li class="${tid===st.me?'mine':''} ${k<st.talkIdx?'off':''}"><span class="rank">${k+1}</span>${av(j,x.name)}<span class="pn">${esc(x.name)}</span><span class="tag">${k<st.talkIdx?T('spoke'):k===st.talkIdx?T('speaking'):''}</span></li>`;
+      const tag=k<st.talkIdx?(x.voted?T('spokeVoted'):T('spokeNoVote')):k===st.talkIdx?T('speaking'):'';
+      return `<li class="${tid===st.me?'mine':''} ${k<st.talkIdx?'off':''}"><span class="rank">${k+1}</span>${av(j,x.name)}<span class="pn">${esc(x.name)}</span><span class="tag">${tag}</span></li>`;
     }).join('');
   }else if(st.phase==='vote'){
     show('votesec');

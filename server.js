@@ -82,7 +82,7 @@ function viewFor(room, p) {
     for (const x of v.players) { x.lane = room.lanes.get(x.id); x.champ = room.champs.get(x.id); x.champImg = x.champ ? champImage(x.champ) : null; x.hasQuest = room.quests.has(x.id); }
     v.quest = room.quests.has(p.id) ? QUESTS[room.quests.get(p.id)] : null; // reste secrète jusqu'à la fin des votes
   }
-  if (room.phase === 'vote') v.myVote = room.votes.get(p.id) || null;
+  if (['talk', 'vote'].includes(room.phase)) v.myVote = room.votes.get(p.id) || null;
   if (['talk', 'vote'].includes(room.phase)) v.win = room.win;
   // Après les votes : l'imposteur est révélé, puis les quêtes sont montrées à tous
   // et jugées une par une par l'hôte (null = pas encore jugée).
@@ -131,13 +131,13 @@ const TALK_MS = Number(process.env.TALK_MS) || 60e3; // temps de parole par joue
 
 function stopTalk(room) { clearTimeout(room.talkTimer); room.talkTimer = null; }
 
-// Passe la parole au joueur suivant ; après le dernier, on vote.
+// Passe la parole au joueur suivant. Chacun vote pendant sa propre minute de parole
+// (sinon son vote ne compte pas) ; après le dernier, l'imposteur est révélé.
 function nextTalk(room) {
   stopTalk(room);
   room.talkIdx++;
   if (room.talkIdx >= room.talkOrder.length) {
-    room.phase = 'vote';
-    room.votes = new Map();
+    startQuests(room);
   } else {
     room.talkEnd = Date.now() + TALK_MS;
     room.talkTimer = setTimeout(() => { if (room.phase === 'talk') { nextTalk(room); push(room); } }, TALK_MS);
@@ -149,6 +149,7 @@ function startTalk(room) {
   room.talkOrder = room.players.map(x => x.id);
   for (let i = room.talkOrder.length - 1; i > 0; i--) { const j = rnd(i + 1); [room.talkOrder[i], room.talkOrder[j]] = [room.talkOrder[j], room.talkOrder[i]]; }
   room.talkIdx = -1;
+  room.votes = new Map();
   nextTalk(room);
 }
 
@@ -253,10 +254,10 @@ const actions = {
   vote(body) {
     const { room, p } = auth(body);
     if (!p) return [403, { error: 'Session invalide.' }];
-    if (room.phase !== 'vote') return [409, { error: 'Pas de vote en cours.' }];
+    if (room.phase !== 'talk') return [409, { error: 'Pas de vote en cours.' }];
+    if (p.id !== room.talkOrder[room.talkIdx]) return [409, { error: 'Tu votes pendant ton tour de parole.' }];
     if (body.target === p.id || !room.players.some(x => x.id === body.target)) return [400, { error: 'Vote invalide.' }];
-    room.votes.set(p.id, body.target);
-    if (room.votes.size === room.players.length) startQuests(room);
+    room.votes.set(p.id, body.target); // modifiable jusqu'à la fin de son tour
     push(room);
     return [200, { ok: true }];
   },
@@ -277,6 +278,8 @@ const actions = {
     if (room.phase !== 'talk') return [409, { error: 'Pas de tour de parole en cours.' }];
     if (p.id !== room.hostId && p.id !== room.talkOrder[room.talkIdx]) return [403, { error: 'Seul celui qui parle ou l’hôte peut passer.' }];
     if (body.idx !== undefined && body.idx !== room.talkIdx) return [200, { ok: true }]; // double clic
+    // Celui qui parle doit avoir voté avant de passer (l'hôte peut toujours forcer le passage).
+    if (p.id === room.talkOrder[room.talkIdx] && p.id !== room.hostId && !room.votes.has(p.id)) return [409, { error: 'Vote d’abord pour l’imposteur.' }];
     nextTalk(room);
     push(room);
     return [200, { ok: true }];
